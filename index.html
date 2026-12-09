@@ -250,7 +250,7 @@ tr:last-child td{border-bottom:0}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:96px;padding-right:14px}
 td.pname,th.pname{font-weight:500;min-width:240px;line-height:1.45;word-break:keep-all}
 td.code,th.code{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:132px;line-height:1.5}
-td.wrap{white-space:normal;min-width:180px;line-height:1.5}
+td.wrap{display:table-cell;white-space:normal;min-width:180px;line-height:1.5}   /* .wrap(본문 컨테이너)의 display:grid 가 칸에 먹지 않도록 */
 tbody tr:hover{background:var(--soft)}
 tr.edited td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .strike{color:var(--muted);text-decoration:line-through;font-size:12px}
@@ -514,6 +514,24 @@ td.mkdate,th.mkdate{min-width:172px}
 #mkTable tr.row.edited td:nth-child(2){box-shadow:none}
 #mkTable tr.row.edited td{background:rgba(34,80,216,.045)}
 #mkTable tr.row.edited:hover td{background:rgba(34,80,216,.075)}
+
+/* ── 가격 · 할인율 숫자를 굵게 ── */
+.apbox .cellin{font-weight:700}
+.apbox .price .cellin::placeholder{color:var(--fg);opacity:.62;font-weight:700}
+.apbox .rate .cellin::placeholder{color:var(--accent);opacity:.68;font-weight:700}
+.apbox .price .cellin{color:var(--fg)}
+.apbox.set .price .cellin,.apbox.set .rate .cellin{text-decoration:underline;text-decoration-color:var(--accent);
+  text-underline-offset:2px;text-decoration-thickness:1px}
+
+/* ── 마케팅 플랜 표 — 줄이 내용과 맞게 ── */
+#viralTable td,#infTable td,#planTable td{vertical-align:middle}
+#viralTable td,#viralTable th,#infTable td,#infTable th{border-bottom:1px solid var(--line)}
+#viralTable td + td,#viralTable th + th,#infTable td + td,#infTable th + th{
+  border-left:1px solid rgba(15,23,42,.07)}
+#viralTable tbody tr:nth-child(even) td,#infTable tbody tr:nth-child(even) td{background:rgba(15,23,42,.018)}
+#viralTable tbody tr:hover td,#infTable tbody tr:hover td{background:rgba(37,99,235,.045)}
+#viralTable tbody tr:last-child td{border-top:1.5px solid var(--line);background:var(--soft)}
+#viralTable td.wrap,#infTable td.wrap{white-space:normal;line-height:1.55}
 </style>
 </head>
 <body>
