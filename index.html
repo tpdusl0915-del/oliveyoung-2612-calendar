@@ -318,7 +318,6 @@ td.mknote,th.mknote{min-width:170px}
 #mkTable tr.g1{--gc:#1b6b45}
 #mkTable tr.g2{--gc:#9a5a00}
 #mkTable tr.g3{--gc:#5a2fa0}
-#mkTable tr.row td{border-bottom:1px dashed var(--line)}
 #mkTable tr.row.last td{border-bottom:1px solid var(--line)}
 #mkTable tr.row.edited td:nth-child(2){box-shadow:inset 2px 0 0 var(--accent)}
 
@@ -390,6 +389,31 @@ td.mkch,th.mkch{min-width:150px}
 .mklink.lk{border:0;cursor:pointer;background:transparent;font-size:11px;padding:2px 3px;opacity:.45}
 .mklink.lk:hover{opacity:1}
 .mkasset.open{outline:1px dashed var(--line);outline-offset:3px;border-radius:4px}
+/* ── 제작시트 표 — 칸이 또렷하게 보이도록 ── */
+#mkTable{--vl:rgba(15,23,42,.09);--vlr:rgba(15,23,42,.05)}
+#mkTable td + td, #mkTable th + th{border-left:1px solid var(--vl)}
+#mkTable thead th{position:sticky;top:0;z-index:4;background:var(--soft);
+  border-bottom:1.5px solid var(--line);font-size:12px;color:var(--fg);text-align:left}
+#p-make .scroll{max-height:78vh;overflow:auto}
+#mkTable tr.row td{border-bottom:1px solid var(--vlr)}
+#mkTable tr.row.last td{border-bottom:1.5px solid var(--line)}
+#mkTable tr.row:hover td{background:rgba(37,99,235,.035)}
+#mkTable tr.grp td{position:sticky;top:36px;z-index:3}
+.grphead{border-bottom:1px solid var(--line)}
+#mkTable td{padding:7px 9px}
+
+/* 일정 — 칸을 누르면 달력 */
+.dcell{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;align-items:center;gap:4px;margin-bottom:3px}
+.dcell .dlb{font-size:11px;color:var(--muted);white-space:nowrap}
+.dcell .dow{font-size:11px;color:var(--muted);font-style:normal}
+#mkTable input.dt{font:inherit;font-size:12px;cursor:pointer;font-variant-numeric:tabular-nums}
+#mkTable input.dt::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.45}
+#mkTable input.dt:hover::-webkit-calendar-picker-indicator{opacity:1}
+td.mkdate,th.mkdate{min-width:208px}
+
+/* 소재 — 링크만 */
+.mklink.lk.empty{color:var(--muted);background:var(--soft);opacity:.8;font-size:11px;padding:2px 7px}
+.mklink.lk.empty:hover{opacity:1;color:var(--accent);background:var(--accent-soft)}
 /* ── 마케팅 플랜 ── */
 .sec{display:grid;gap:10px}
 .sec .lead{font-size:12px;color:var(--muted)}
@@ -729,6 +753,32 @@ function mkSelect(r, f, list, ph){
     }).join('')+'</select>';
 }
 /* 제작 요청 — 썸네일 · 광고소재는 눌러서 켜고 끄고, 나머지 말은 그대로 둔다 */
+/* 일정 — 칸을 누르면 달력이 열린다 */
+const MK_YEAR = 2026;                       /* 시트가 다루는 해 */
+const MK_DOW = ['일','월','화','수','목','금','토'];
+function mkDateIso(s){
+  const m = String(s||'').match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+  if(!m) return '';
+  const mo = +m[1], d = +m[2];
+  if(mo < 1 || mo > 12 || d < 1 || d > 31) return '';
+  const y = mo <= 4 ? MK_YEAR + 1 : MK_YEAR;   /* 1~4월은 이듬해 */
+  return y + '-' + ('0'+mo).slice(-2) + '-' + ('0'+d).slice(-2);
+}
+function mkDateText(iso){
+  const p = String(iso||'').split('-').map(Number);
+  if(p.length !== 3 || !p[0]) return '';
+  const dt = new Date(p[0], p[1]-1, p[2]);
+  return p[1] + '/' + p[2] + '(' + MK_DOW[dt.getDay()] + ')';
+}
+function mkDateIn(r, f, label){
+  const raw = (r[f]||'').trim(), iso = mkDateIso(raw);
+  const cell = (raw && !iso)
+    ? '<input class="cellin ghost" data-m="'+esc(r.id)+'" data-mf="'+f+'" value="'+esc(raw)+'" aria-label="'+esc(label)+'">'
+    : '<input type="date" class="cellin ghost dt" data-m="'+esc(r.id)+'" data-mf="'+f+'" data-dt="1" '+
+      'value="'+iso+'" aria-label="'+esc(label)+'">';
+  const dow = iso ? '<em class="dow">'+mkDateText(iso).replace(/^[^(]*\(/,'').replace(/\)$/,'')+'</em>' : '';
+  return '<label class="dcell"><span class="dlb">'+esc(label)+'</span>'+cell+dow+'</label>';
+}
 function reqParts(s){
   s = s || '';
   const thumb = /썸네일/.test(s), ad = /광고\s*소재/.test(s);
@@ -750,9 +800,12 @@ function mkReq(r){
     return '<button class="reqchip'+(on?' on':'')+'" type="button" data-mreq="'+key+'" data-m="'+esc(r.id)+'" '+
       'aria-pressed="'+(on?'true':'false')+'">'+label+'</button>';
   };
-  return '<div class="reqbox">'+chip('thumb',p.thumb,'썸네일')+chip('ad',p.ad,'광고소재')+
-    '<input class="cellin ghost reqrest" data-m="'+esc(r.id)+'" data-mf="reqRest" value="'+esc(p.rest)+'" '+
-      'placeholder="그 밖의 요청" aria-label="그 밖의 제작 요청"></div>';
+  /* 그 밖의 말이 실제로 있을 때만 칸을 보여준다 */
+  const rest = p.rest
+    ? '<input class="cellin ghost reqrest" data-m="'+esc(r.id)+'" data-mf="reqRest" value="'+esc(p.rest)+'" '+
+      'aria-label="그 밖의 제작 요청">'
+    : '';
+  return '<div class="reqbox">'+chip('thumb',p.thumb,'썸네일')+chip('ad',p.ad,'광고소재')+rest+'</div>';
 }
 /* 소재 링크 — 평소엔 버튼만, 링크를 넣을 때만 칸이 열린다 */
 const MK_URLOPEN = {};
@@ -761,10 +814,9 @@ function mkLink(r, labelField, urlField, label){
   const key = r.id + '|' + urlField;
   const open = url
     ? '<a class="mklink" href="'+esc(url)+'" target="_blank" rel="noopener" title="'+esc(url)+'">열기 ↗</a>'
-    : '<a class="mklink up" href="'+MK_DRIVE+'" target="_blank" rel="noopener" data-mup="'+esc(key)+'" '+
-      'title="드라이브가 열립니다. 올린 뒤 링크를 넣어 두세요">올리기 ↗</a>';
-  const edit = '<button class="mklink lk" type="button" data-mlink="'+esc(key)+'" '+
-    'title="'+(url?'링크 고치기':'드라이브 링크 넣기')+'">🔗</button>';
+    : '';
+  const edit = '<button class="mklink lk'+(url?'':' empty')+'" type="button" data-mlink="'+esc(key)+'" '+
+    'title="'+(url?'링크 고치기':'드라이브 링크 넣기')+'">'+(url?'🔗':'＋ 링크')+'</button>';
   const field = MK_URLOPEN[key]
     ? '<input class="cellin ghost url" data-m="'+esc(r.id)+'" data-mf="'+urlField+'" value="'+esc(url)+'" '+
       'placeholder="드라이브 링크 붙여넣기" aria-label="'+esc(label)+' 링크">'
@@ -857,8 +909,7 @@ function renderMake(){
           '<div class="mkrow2">'+mkIn(r,'kind','wide','구분')+'</div></td>'+
         '<td class="mkch">'+mkSelect(r,'ch',MK_CH,'채널')+mkReq(r)+'</td>'+
         '<td class="mkdate"><div class="dl">'+
-          '<label><span>SB</span>'+mkIn(r,'sb',null,'SB 전달')+'</label>'+
-          '<label><span>제작본</span>'+mkIn(r,'made',null,'제작본 전달')+'</label>'+
+          mkDateIn(r,'sb','SB')+mkDateIn(r,'made','제작본')+
         '</div></td>'+
         '<td class="mkasset-c">'+mkLink(r,'draft','draftUrl','SB')+mkLink(r,'final','finalUrl','최종본')+'</td>'+
         '<td class="mkqty">'+mkIn(r,'qty',null,'수량')+'</td>'+
@@ -940,7 +991,9 @@ function mkWire(){
   document.querySelector('#mkTable').addEventListener('change', function(ev){
     const el = ev.target.closest('[data-mf]');
     if(!el) return;
-    const f = el.dataset.mf, val = el.value.trim();
+    const f = el.dataset.mf;
+    /* 달력에서 고른 날짜는 시트와 같은 11/19(목) 꼴로 저장한다 */
+    const val = el.dataset.dt ? mkDateText(el.value) : el.value.trim();
     if(f === 'reqRest'){
       /* 칩은 그대로 두고 뒤에 붙은 말만 바꾼다 */
       const row = MK.filter(function(x){ return x.id === el.dataset.m; })[0];
@@ -985,8 +1038,6 @@ function mkWire(){
       if(fi) fi.focus();
       return;
     }
-    const up = ev.target.closest('[data-mup]');
-    if(up){ MK_URLOPEN[up.dataset.mup] = true; setTimeout(renderMake, 0); }
     const add = ev.target.closest('[data-mgadd]');
     if(add){
       const g = mkGroup(add.dataset.mgadd);
