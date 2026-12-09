@@ -292,7 +292,7 @@ tr.edited td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .mkhead .mknotes b{color:var(--fg);font-weight:600}
 .mkhead a{color:var(--accent)}
 
-#mkTable{min-width:1380px}
+#mkTable{min-width:1400px}
 td.mkkw,th.mkkw{min-width:150px}
 td.mknote,th.mknote{min-width:170px}
 #mkTable td{vertical-align:top;padding:6px 8px}
@@ -373,6 +373,23 @@ td.mkasset-c,th.mkasset-c{min-width:200px}
   padding:2px 6px;border-radius:4px;background:var(--accent-soft)}
 .mklink.up{color:var(--muted);background:var(--soft)}
 .mklink:hover{text-decoration:underline}
+
+/* 제작 요청 — 눌러서 켜고 끄는 칩 */
+.reqbox{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:3px}
+.reqchip{font-size:11px;padding:2px 8px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:transparent;color:var(--muted);line-height:1.6}
+.reqchip:hover{border-color:var(--accent);color:var(--accent)}
+.reqchip.on{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:700}
+.reqbox .reqrest{flex:1 1 100%;font-size:12px}
+/* 기간·구분이 잘리지 않게 */
+td.mkev,th.mkev{min-width:176px}
+#mkTable .cellin.wide{width:100%}
+td.mkch,th.mkch{min-width:150px}
+/* 소재 — 버튼만 두고 링크 칸은 필요할 때 연다 */
+.mkacts{display:flex;align-items:center;gap:3px;white-space:nowrap}
+.mklink.lk{border:0;cursor:pointer;background:transparent;font-size:11px;padding:2px 3px;opacity:.45}
+.mklink.lk:hover{opacity:1}
+.mkasset.open{outline:1px dashed var(--line);outline-offset:3px;border-radius:4px}
 /* ── 마케팅 플랜 ── */
 .sec{display:grid;gap:10px}
 .sec .lead{font-size:12px;color:var(--muted)}
@@ -513,6 +530,12 @@ footer{font-size:12px;color:var(--muted);line-height:1.8;border-top:1px solid va
   <div class="controls">
     <label class="lbl" for="mkEv">기간</label>
     <select class="sel" id="mkEv"></select>
+    <label class="lbl" for="mkBr">매장</label>
+    <select class="sel" id="mkBr">
+      <option value="all">전체</option>
+      <option value="올리브영">올리브영</option>
+      <option value="올리브베러">올리브베러</option>
+    </select>
     <label class="lbl" for="mkCh">채널</label>
     <select class="sel" id="mkCh"></select>
     <label class="lbl" for="mkSt">진행</label>
@@ -680,6 +703,7 @@ function mkFillSelects(){
   fill('mkCh', mkOpts(MK_CH, '', MK.map(function(r){ return r.ch; })), [{v:'all',t:'전체'}]);
   fill('mkSt', mkOpts(MK_ST, '', MK.map(function(r){ return r.st; })).concat(['미지정']),
        [{v:'all',t:'전체'}]);
+  if(!$('mkBr').dataset.ready){ $('mkBr').dataset.ready='1'; $('mkBr').addEventListener('change', renderMake); }
   if(!$('mkQ').dataset.ready){ $('mkQ').dataset.ready='1'; $('mkQ').addEventListener('input', renderMake); }
 }
 /* 제품 단위 항목(제품명·할인가·할인율)은 그룹 머리줄에서, 나머지는 행에서 바로 고친다 */
@@ -704,18 +728,51 @@ function mkSelect(r, f, list, ph){
       return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(v)+'</option>';
     }).join('')+'</select>';
 }
-/* 소재 링크 — 드라이브에 올린 파일 주소를 붙여넣으면 열기 버튼이 생긴다 */
+/* 제작 요청 — 썸네일 · 광고소재는 눌러서 켜고 끄고, 나머지 말은 그대로 둔다 */
+function reqParts(s){
+  s = s || '';
+  const thumb = /썸네일/.test(s), ad = /광고\s*소재/.test(s);
+  let rest = s.replace(/썸네일/g, '').replace(/광고\s*소재/g, '');
+  rest = rest.replace(/[\/·,]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return {thumb:thumb, ad:ad, rest:rest};
+}
+function reqJoin(p){
+  const a = [];
+  if(p.thumb) a.push('썸네일');
+  if(p.ad) a.push('광고소재');
+  let s = a.join('/');
+  if(p.rest) s = s ? (s + ' ' + p.rest) : p.rest;
+  return s;
+}
+function mkReq(r){
+  const p = reqParts(r.req);
+  const chip = function(key, on, label){
+    return '<button class="reqchip'+(on?' on':'')+'" type="button" data-mreq="'+key+'" data-m="'+esc(r.id)+'" '+
+      'aria-pressed="'+(on?'true':'false')+'">'+label+'</button>';
+  };
+  return '<div class="reqbox">'+chip('thumb',p.thumb,'썸네일')+chip('ad',p.ad,'광고소재')+
+    '<input class="cellin ghost reqrest" data-m="'+esc(r.id)+'" data-mf="reqRest" value="'+esc(p.rest)+'" '+
+      'placeholder="그 밖의 요청" aria-label="그 밖의 제작 요청"></div>';
+}
+/* 소재 링크 — 평소엔 버튼만, 링크를 넣을 때만 칸이 열린다 */
+const MK_URLOPEN = {};
 function mkLink(r, labelField, urlField, label){
   const url = (r[urlField]||'').trim();
+  const key = r.id + '|' + urlField;
   const open = url
     ? '<a class="mklink" href="'+esc(url)+'" target="_blank" rel="noopener" title="'+esc(url)+'">열기 ↗</a>'
-    : '<a class="mklink up" href="'+MK_DRIVE+'" target="_blank" rel="noopener" title="드라이브에 올리고 주소를 붙여넣으세요">올리기 ↗</a>';
-  return '<div class="mkasset"><span class="lb">'+esc(label)+'</span>'+
+    : '<a class="mklink up" href="'+MK_DRIVE+'" target="_blank" rel="noopener" data-mup="'+esc(key)+'" '+
+      'title="드라이브가 열립니다. 올린 뒤 링크를 넣어 두세요">올리기 ↗</a>';
+  const edit = '<button class="mklink lk" type="button" data-mlink="'+esc(key)+'" '+
+    'title="'+(url?'링크 고치기':'드라이브 링크 넣기')+'">🔗</button>';
+  const field = MK_URLOPEN[key]
+    ? '<input class="cellin ghost url" data-m="'+esc(r.id)+'" data-mf="'+urlField+'" value="'+esc(url)+'" '+
+      'placeholder="드라이브 링크 붙여넣기" aria-label="'+esc(label)+' 링크">'
+    : '';
+  return '<div class="mkasset'+(MK_URLOPEN[key]?' open':'')+'"><span class="lb">'+esc(label)+'</span>'+
     '<input class="cellin ghost" data-m="'+esc(r.id)+'" data-mf="'+labelField+'" value="'+esc(r[labelField])+'" '+
       'placeholder="소재명" aria-label="'+esc(label)+' 소재명">'+
-    open+
-    '<input class="cellin ghost url" data-m="'+esc(r.id)+'" data-mf="'+urlField+'" value="'+esc(url)+'" '+
-      'placeholder="드라이브 링크 붙여넣기" aria-label="'+esc(label)+' 링크"></div>';
+    '<span class="mkacts">'+open+edit+'</span>'+ field +'</div>';
 }
 function mkGrow(el){
   el.style.height = 'auto';
@@ -738,6 +795,11 @@ function renderMake(){
     const fm = parseInt(fe,10);
     rows = rows.filter(function(r){ return mkMonths(r).indexOf(fm) >= 0; });
   }
+  const fb = $('mkBr').value;
+  if(fb !== 'all') rows = rows.filter(function(r){
+    const k = (r.kind||'') + ' ' + (r.ch||'');
+    return fb === '올리브베러' ? /베러/.test(k) : (/올리브영/.test(k) || /올영/.test(k));
+  });
   if(fc !== 'all') rows = rows.filter(function(r){ return r.ch === fc; });
   if(fs === '미지정') rows = rows.filter(function(r){ return !(r.st||'').trim(); });
   else if(fs !== 'all') rows = rows.filter(function(r){ return r.st === fs; });
@@ -790,13 +852,13 @@ function renderMake(){
       const ed = !!EDITS.makes[r.id] || !r.base;
       const cls = [tone, 'row', ed?'edited':'', ri===g.rows.length-1?'last':''].filter(Boolean).join(' ');
       return '<tr class="'+cls+'">'+
-        '<td>'+mkIn(r,'ev',null,'행사명')+
-          '<div class="mkrow2">'+mkIn(r,'span',null,'기간')+mkIn(r,'kind',null,'구분')+'</div></td>'+
-        '<td>'+mkSelect(r,'ch',MK_CH,'채널')+'<div class="mkrow2">'+mkIn(r,'req',null,'제작 요청')+'</div></td>'+
+        '<td class="mkev">'+mkIn(r,'ev',null,'행사명')+
+          '<div class="mkrow2">'+mkIn(r,'span','wide','기간')+'</div>'+
+          '<div class="mkrow2">'+mkIn(r,'kind','wide','구분')+'</div></td>'+
+        '<td class="mkch">'+mkSelect(r,'ch',MK_CH,'채널')+mkReq(r)+'</td>'+
         '<td class="mkdate"><div class="dl">'+
           '<label><span>SB</span>'+mkIn(r,'sb',null,'SB 전달')+'</label>'+
           '<label><span>제작본</span>'+mkIn(r,'made',null,'제작본 전달')+'</label>'+
-          '<label><span>라이브</span>'+mkIn(r,'live',null,'라이브')+'</label>'+
         '</div></td>'+
         '<td class="mkasset-c">'+mkLink(r,'draft','draftUrl','SB')+mkLink(r,'final','finalUrl','최종본')+'</td>'+
         '<td class="mkqty">'+mkIn(r,'qty',null,'수량')+'</td>'+
@@ -879,6 +941,17 @@ function mkWire(){
     const el = ev.target.closest('[data-mf]');
     if(!el) return;
     const f = el.dataset.mf, val = el.value.trim();
+    if(f === 'reqRest'){
+      /* 칩은 그대로 두고 뒤에 붙은 말만 바꾼다 */
+      const row = MK.filter(function(x){ return x.id === el.dataset.m; })[0];
+      if(row){
+        const p = reqParts(row.req);
+        p.rest = val;
+        mkSet(row.id, 'req', reqJoin(p));
+      }
+      renderAll(); queueSave();
+      return;
+    }
     if(el.dataset.mg != null){
       /* 제품 머리줄 — 그 제품의 모든 행에 적용 */
       const g = mkGroup(el.dataset.mg);
@@ -890,6 +963,30 @@ function mkWire(){
     renderAll(); queueSave();
   });
   document.querySelector('#mkTable').addEventListener('click', function(ev){
+    /* 제작 요청 칩 켜고 끄기 */
+    const chip = ev.target.closest('[data-mreq]');
+    if(chip){
+      const row = MK.filter(function(x){ return x.id === chip.dataset.m; })[0];
+      if(row){
+        const p = reqParts(row.req), k = chip.dataset.mreq;
+        if(k === 'thumb') p.thumb = !p.thumb; else p.ad = !p.ad;
+        mkSet(row.id, 'req', reqJoin(p));
+        renderAll(); queueSave();
+      }
+      return;
+    }
+    /* 링크 칸 열고 닫기 */
+    const lk = ev.target.closest('[data-mlink]');
+    if(lk){
+      const k = lk.dataset.mlink;
+      MK_URLOPEN[k] = !MK_URLOPEN[k];
+      renderMake();
+      const fi = document.querySelector('.mkasset.open input.url');
+      if(fi) fi.focus();
+      return;
+    }
+    const up = ev.target.closest('[data-mup]');
+    if(up){ MK_URLOPEN[up.dataset.mup] = true; setTimeout(renderMake, 0); }
     const add = ev.target.closest('[data-mgadd]');
     if(add){
       const g = mkGroup(add.dataset.mgadd);
@@ -944,6 +1041,7 @@ function mkUnfilter(row){
   if(fe !== 'all' && mkMonths(row).indexOf(parseInt(fe,10)) < 0) $('mkEv').value = 'all';
   if($('mkCh').value !== 'all' && row.ch !== $('mkCh').value) $('mkCh').value = 'all';
   $('mkSt').value = 'all';
+  $('mkBr').value = 'all';
   $('mkQ').value = '';
 }
 function mkFocus(id){
