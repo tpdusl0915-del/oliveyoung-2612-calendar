@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올리브영 26년 12월 행사 캘린더</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* 레이아웃: 요약 타일 → 탭 → 본문 카드. 쿨그레이 중립색에 블루 액센트, 행사 4색은 연한 배경 + 진한 글자. */
+:root{
+  --bg:#f4f6f9; --panel:#ffffff; --fg:#151a22; --muted:#5b6573; --line:#e0e5ec; --soft:#eef1f6;
+  --accent:#2250d8; --accent-fg:#ffffff; --accent-soft:#e6ecfc;
+  --ok:#1b7a4b; --ok-bg:#e3f4ea; --warn:#9a5a00; --warn-bg:#fdf0d9;
+  --idle:#4b5565; --idle-bg:#eaedf2; --bad:#b42318;
+  --e1-bg:#dde6ff; --e1-fg:#26409b;
+  --e2-bg:#d9f2e3; --e2-fg:#1b6b45;
+  --e3-bg:#fdf0d9; --e3-fg:#9a5a00;
+  --e4-bg:#ece1fb; --e4-fg:#5a2fa0;
+  --e5-bg:#cdf0ec; --e5-fg:#0b6a63;
+  --td-bg:#fde0ea; --td-fg:#9c1c4f;
+  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f131a; --panel:#171c25; --fg:#e8ecf2; --muted:#9aa5b5; --line:#2a3140; --soft:#1e2431;
+    --accent:#7c9cff; --accent-fg:#0f131a; --accent-soft:#232d4d;
+    --ok:#5fd196; --ok-bg:#16301f; --warn:#f0b45a; --warn-bg:#3a2a12;
+    --idle:#aab4c3; --idle-bg:#232a37; --bad:#ff8a7e;
+    --e1-bg:#232d4d; --e1-fg:#aabaff;
+    --e2-bg:#16301f; --e2-fg:#5fd196;
+    --e3-bg:#3a2a12; --e3-fg:#f0b45a;
+    --e4-bg:#35244f; --e4-fg:#cdb3f5;
+    --e5-bg:#173f3b; --e5-fg:#8fe0d6;
+    --td-bg:#4f2336; --td-fg:#f6adc8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f131a; --panel:#171c25; --fg:#e8ecf2; --muted:#9aa5b5; --line:#2a3140; --soft:#1e2431;
+  --accent:#7c9cff; --accent-fg:#0f131a; --accent-soft:#232d4d;
+  --ok:#5fd196; --ok-bg:#16301f; --warn:#f0b45a; --warn-bg:#3a2a12;
+  --idle:#aab4c3; --idle-bg:#232a37; --bad:#ff8a7e;
+  --e1-bg:#232d4d; --e1-fg:#aabaff; --e2-bg:#16301f; --e2-fg:#5fd196;
+  --e3-bg:#3a2a12; --e3-fg:#f0b45a; --e4-bg:#35244f; --e4-fg:#cdb3f5; --e5-bg:#173f3b; --e5-fg:#8fe0d6;
+  --td-bg:#4f2336; --td-fg:#f6adc8;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;padding:20px 16px 56px}
+.wrap{max-width:1120px;margin-inline:auto;display:grid;gap:20px}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:26px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:16px;font-weight:600}
+h3{font-size:15px;font-weight:600}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+[hidden]{display:none!important}
+
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 12px;min-height:34px;
+  font-size:13px;color:var(--fg)}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:500}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--bad)}
+.btn.danger:hover{border-color:var(--bad)}
+.btn.ghost{border-color:transparent;background:transparent;padding:4px 8px;min-height:28px;color:var(--muted)}
+.btn.ghost:hover{background:var(--soft);color:var(--fg)}
+.btn.sm{min-height:28px;padding:3px 10px;font-size:12px}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;white-space:nowrap}
+.tone-ok{background:var(--ok-bg);color:var(--ok)}
+.tone-warn{background:var(--warn-bg);color:var(--warn)}
+.tone-idle{background:var(--idle-bg);color:var(--idle)}
+
+header.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;justify-content:space-between}
+header.top .eyebrow{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:2px}
+header.top .sub{color:var(--muted);font-size:13px;margin-top:4px}
+
+.savebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px 8px 14px;font-size:13px}
+.savebar .st{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.savebar .st i{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
+.savebar .st.ok i{background:var(--ok)}
+.savebar .st.local i{background:var(--warn)}
+.savebar .st.busy i{background:var(--accent)}
+.savebar .sp{margin-left:auto}
+
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;
+  gap:3px;align-content:start;min-width:0}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .big{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.2}
+.tile .n{font-size:12px;color:var(--muted)}
+
+nav.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 14px;
+  font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+nav.tabs button:hover{color:var(--fg)}
+.panel{display:none}
+.panel.on{display:grid;gap:16px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:14px;
+  min-width:0;align-content:start}
+.card-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.legend button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;color:inherit}
+.legend button:hover{color:var(--fg)}
+.legend .sw{display:inline-block;width:14px;height:10px;border-radius:3px;flex:none}
+
+/* ── 월별 캘린더 ── */
+.cal{border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:8px 8px 0 0;overflow:hidden}
+.dowrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dowrow div{padding:6px 4px;text-align:center;font-size:12px;color:var(--muted);background:var(--soft);
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dowrow div:first-child{color:var(--bad)}
+/* 1행 날짜 · 2행은 빈 공간을 흡수해 행사 띠를 칸 아래쪽으로 내린다 */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:auto;
+  position:relative;min-height:112px;padding-bottom:3px}
+.bgc{grid-row:1/span 30;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bgc.out{background:var(--soft)}
+.dn{grid-row:1;padding:4px;position:relative;z-index:1;min-height:30px}
+.dn.out{opacity:.5}
+.dn .add{position:absolute;top:4px;right:4px;width:22px;height:22px;padding:0;border:0;background:transparent;
+  border-radius:4px;color:var(--muted);line-height:1;opacity:0;font-size:15px}
+.week:hover .dn .add{opacity:.45}
+.dn .add:hover,.dn .add:focus-visible{opacity:1;background:var(--soft);color:var(--fg)}
+.dn .num{font-size:12px;font-variant-numeric:tabular-nums;width:22px;height:22px;display:inline-grid;place-items:center;border-radius:999px}
+.dn.sun .num{color:var(--bad)}
+.dn.today .num{background:var(--accent);color:var(--accent-fg);font-weight:600}
+.dn.today.sun .num{color:var(--accent-fg)}
+.bar{position:relative;z-index:1;margin:1px 3px;min-height:22px;border:0;border-radius:4px;padding:3px 8px;
+  font-size:12px;line-height:1.35;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  display:flex;align-items:center;gap:6px}
+.bar:hover{filter:brightness(.97)}
+.bar.cl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.bar.cr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.bar .nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar .pen{margin-left:auto;opacity:.5;flex:none;padding:0 2px}
+.bar .pen:hover{opacity:1}
+.bar.past .nm{text-decoration:line-through}
+.bar.past{opacity:.6}
+.bar.todo{background:var(--td-bg);color:var(--td-fg)}
+.bar.sel{box-shadow:0 0 0 2px var(--accent);z-index:2}
+.bar .ic{flex:none;opacity:.8}
+
+/* ── 좌: 캘린더 / 우: 다가오는 일정 ── */
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:980px){.split{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}}
+.side{display:grid;gap:16px;align-content:start}
+.list{display:grid;margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;
+  border-bottom:1px solid var(--line);align-items:start}
+.list li:first-child{padding-top:0}
+.list li:last-child{border-bottom:0;padding-bottom:0}
+.list .t{font-weight:500;text-align:left;border:0;background:none;padding:0;min-width:0;
+  overflow-wrap:anywhere;line-height:1.45}
+.list .t:hover{text-decoration:underline}
+.list .t.done{text-decoration:line-through;color:var(--muted)}
+.list .s{grid-column:1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dday{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);white-space:nowrap;font-size:12px}
+.dday.now{color:var(--ok)}
+.dday.end{color:var(--muted);font-weight:400}
+.sw-s{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.sideitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;
+  border-bottom:1px solid var(--line);align-items:baseline}
+.sideitem:last-of-type{border-bottom:0}
+.sidelist{max-height:430px;overflow:auto}
+.sidesub{font-size:12px;color:var(--muted);margin:-4px 0 8px;line-height:1.45;word-break:keep-all}
+.sidecount{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.list li .t.sel{font-weight:600;color:var(--accent)}
+.sideitem .nm{font-size:13px;min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.sideitem .pr{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sideitem .sub{grid-column:1;font-size:12px;color:var(--muted)}
+.emptyline{color:var(--muted);font-size:13px;padding:6px 0}
+
+/* ── 주별 ── */
+.wkhead{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.wkhead .rng{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wkdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.wkd{text-align:center;font-size:12px;padding:5px 2px;border-radius:6px;background:var(--soft);color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.wkd.out{opacity:.45}
+.wkd.today{background:var(--accent);color:var(--accent-fg);font-weight:600}
+.bars{display:grid;gap:3px}
+.barrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.wkempty{font-size:12px;color:var(--muted)}
+
+/* ── 목록 ── */
+.evcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:start}
+.evcard .ttl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.evcard.past h3{text-decoration:line-through;color:var(--muted)}
+.evcard.past{opacity:.75}
+.evcard .meta{font-size:12px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.evcard .body{font-size:13px;margin-top:9px;line-height:1.6;white-space:pre-line}
+.evcard .body.ph{color:var(--muted)}
+.evcard .prev{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.evcard .right{display:grid;gap:8px;justify-items:end;align-content:start}
+.evcard .big{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.1}
+.evcard .big small{font-size:12px;color:var(--muted);margin-left:3px}
+
+.howto ol{margin:6px 0 12px;padding-left:20px;font-size:13px;color:var(--muted);line-height:1.9}
+.howto code{background:var(--soft);border-radius:4px;padding:1px 5px;font-size:12px}
+.tsv{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.8;margin:0;color:var(--muted)}
+
+/* ── 품목 ── */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sel,.controls input[type="search"]{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--fg);min-width:0;min-height:34px}
+.controls input[type="search"]{flex:1;min-width:170px}
+.controls label.lbl{font-size:12px;color:var(--muted)}
+.switch{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);
+  border-radius:6px;padding:6px 12px;font-size:13px;color:var(--muted);min-height:34px}
+.switch input{margin:0;accent-color:var(--accent)}
+.switch.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:auto}
+.evhead{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:12px 14px;display:grid;gap:3px}
+.evhead .m{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.evhead .d{font-size:13px;margin-top:3px;white-space:pre-line}
+.evhead .d.ph{color:var(--muted)}
+.scroll{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;table-layout:auto;min-width:990px}
+th{text-align:left;font-size:12px;font-weight:500;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);
+  white-space:nowrap;position:sticky;top:0;background:var(--panel);z-index:1}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:96px;padding-right:14px}
+td.pname,th.pname{font-weight:500;min-width:240px;line-height:1.45;word-break:keep-all}
+td.code,th.code{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:132px;line-height:1.5}
+td.wrap{white-space:normal;min-width:180px;line-height:1.5}
+tbody tr:hover{background:var(--soft)}
+tr.edited td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.strike{color:var(--muted);text-decoration:line-through;font-size:12px}
+.evtags{display:flex;flex-wrap:wrap;gap:4px;min-width:250px}
+.evtag{border:0;border-radius:4px;padding:2px 4px 2px 7px;font-size:12px;white-space:nowrap;max-width:100%;
+  overflow:hidden;display:inline-flex;align-items:center;gap:5px;line-height:1.5}
+.evtag .en{opacity:.85}
+.evtag .ep{font-weight:700;font-variant-numeric:tabular-nums}
+.evtag .er{font-weight:600;font-size:11px;font-variant-numeric:tabular-nums;padding:0 5px;border-radius:3px;line-height:1.7}
+.note{font-size:12px;color:var(--muted)}
+.cellin{font:inherit;font-size:13px;width:100%;min-width:72px;padding:5px 8px;border:1px solid var(--line);
+  border-radius:6px;background:var(--bg);color:var(--fg)}
+.cellin.num{text-align:right;font-variant-numeric:tabular-nums}
+.cellin:focus{border-color:var(--accent);background:var(--panel)}
+.rowact{display:flex;gap:4px;white-space:nowrap}
+.empty{color:var(--muted);padding:24px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#restore{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.newtag{font-size:11px;border-radius:4px;padding:1px 6px;background:var(--accent-soft);color:var(--accent);margin-left:6px}
+
+/* ── 편집 창 ── */
+.overlay{position:fixed;inset:0;background:rgba(10,14,20,.55);display:grid;place-items:center;padding:16px;
+  z-index:50;overflow-y:auto}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:min(480px,100%);
+  max-height:calc(100% - 8px);overflow-y:auto;padding:18px;display:grid;gap:14px}
+.modal h2{margin-bottom:0}
+.field{display:grid;gap:4px}
+.field label{font-size:12px;color:var(--muted);font-weight:500}
+.field input,.field select,.field textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);
+  border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+.field textarea{min-height:72px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:var(--panel)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.actions .spacer{margin-right:auto}
+
+/* ── 마케팅 플랜 ── */
+.sec{display:grid;gap:10px}
+.sec .lead{font-size:12px;color:var(--muted)}
+.budgetbar{display:flex;height:28px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.budgetbar span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;
+  white-space:nowrap;overflow:hidden;min-width:0}
+.blegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.blegend b{font-weight:600;color:var(--fg)}
+.chcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:7px;align-content:start}
+.ch h4{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ch h4 em{font-style:normal;font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}
+.ch .ops{font-size:12px;color:var(--muted);white-space:pre-line;line-height:1.65}
+.ch .ref{font-size:12px;color:var(--muted);padding-top:8px;border-top:1px solid var(--line);white-space:pre-line;line-height:1.65}
+.ch .prods{display:flex;flex-wrap:wrap;gap:4px}
+.pchip{border:1px solid var(--line);background:none;border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
+.pchip:hover{border-color:var(--accent);color:var(--accent)}
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.fitem{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:5px;align-content:start}
+.fitem .nm{font-weight:500;font-size:13px;line-height:1.45}
+.fitem .tgs{display:flex;flex-wrap:wrap;gap:4px}
+.fitem .tg{font-size:11px;border-radius:4px;padding:1px 7px;background:var(--e2-bg);color:var(--e2-fg)}
+.fitem .tg.nw{background:var(--e4-bg);color:var(--e4-fg)}
+.fitem .lk{font-size:12px;color:var(--muted)}
+.fitem .lk:hover{color:var(--accent)}
+.cmt{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;
+  padding:14px 16px;font-size:13px;line-height:1.8;white-space:pre-line}
+
+footer{font-size:12px;color:var(--muted);line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+
+@media (max-width:760px){
+  body{padding:16px 12px 48px}
+  h1{font-size:22px}
+  .week{min-height:84px}
+  .bar .memo{display:none}
+  .evcard{grid-template-columns:minmax(0,1fr)}
+  .evcard .right{justify-items:start;grid-auto-flow:column;align-items:center}
+  .frow{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <div class="eyebrow">Olive Young · 뉴트리원</div>
+    <h1>26년 12월 행사 캘린더</h1>
+    <div class="sub" id="subline">—</div>
+  </div>
+  <a class="btn" href="https://docs.google.com/spreadsheets/d/1MZpSYGx-9GL-86_gZi-bVvjNlnCRjDn1knXSI-jmGtw/edit?gid=734696047#gid=734696047" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">원본 시트 열기 ↗</a>
+</header>
+
+<div class="savebar">
+  <span class="st" id="savest"><i></i><span id="savetxt">편집한 내용 없음</span></span>
+  <button class="btn sm sp" id="btnGh" type="button" hidden>GitHub 연결</button>
+  <button class="btn sm" id="btnExport" type="button">편집 내용 복사</button>
+  <button class="btn sm" id="btnReset" type="button">편집 되돌리기</button>
+</div>
+
+<div class="tiles" id="tiles"></div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tab-month" aria-selected="true" data-v="month">월별</button>
+  <button role="tab" id="tab-week"  aria-selected="false" data-v="week">주별</button>
+  <button role="tab" id="tab-list"  aria-selected="false" data-v="list">목록</button>
+  <button role="tab" id="tab-items" aria-selected="false" data-v="items">품목</button>
+  <button role="tab" id="tab-mplan" aria-selected="false" data-v="mplan">마케팅 플랜</button>
+</nav>
+
+<section class="panel on" id="p-month">
+  <div class="split">
+    <div class="card">
+      <div class="card-head">
+        <h2>2026년 12월</h2>
+        <button class="btn sm" id="btnAddTodo" type="button">+ 일정 추가</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div>
+        <div class="cal">
+          <div class="dowrow"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
+          <div id="calweeks"></div>
+        </div>
+        <p class="small muted" style="margin-top:10px">행사 띠를 누르면 품목 리스트로, 일정 띠를 누르면 그 일정 편집으로 갑니다. 날짜 칸의 + 로 그 날짜에 일정을 넣습니다.</p>
+      </div>
+    </div>
+    <aside class="side" id="sideMonth"></aside>
+  </div>
+</section>
+
+<section class="panel" id="p-week">
+  <div class="split">
+    <div id="weeks" style="display:grid;gap:12px"></div>
+    <aside class="side" id="sideWeek"></aside>
+  </div>
+</section>
+
+<section class="panel" id="p-list">
+  <div class="controls">
+    <button class="btn" id="btnAddEv" type="button">+ 행사 추가</button>
+    <span class="small muted">카드의 편집에서 행사명·기간·내용을 고치거나 행사를 지웁니다. 품목 추가·삭제는 품목 탭에서 합니다.</span>
+  </div>
+  <div id="evlist" style="display:grid;gap:12px"></div>
+  <div class="card howto">
+    <div>
+      <h2>행사 내용을 시트에서 입력하고 싶다면</h2>
+      <ol>
+        <li>원본 구글 시트에 <code>행사 내용</code> 이라는 이름으로 탭을 새로 만듭니다.</li>
+        <li>아래 표를 복사해 새 탭의 <code>A1</code> 셀에 붙여넣습니다.</li>
+        <li><code>행사 내용</code>·<code>담당</code>·<code>비고</code> 칸을 채웁니다.</li>
+        <li>저장한 뒤 <b>“행사 내용 반영해줘”</b> 라고 하시면 캘린더에 붙여 다시 올려드립니다.</li>
+      </ol>
+      <pre class="tsv" id="tsv"></pre>
+      <button class="btn sm" id="copytsv" type="button" style="margin-top:10px">표 복사</button>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-items">
+  <div class="controls">
+    <label class="lbl" for="fEvent">행사</label>
+    <select class="sel" id="fEvent"></select>
+    <input id="fQ" type="search" placeholder="상품명 · A코드 · 바코드 검색" aria-label="품목 검색">
+    <label class="switch" id="editSwitch"><input type="checkbox" id="fEdit">직접 편집</label>
+    <button class="btn" id="btnAddItem" type="button">+ 품목 추가</button>
+    <span class="count" id="itemCount"></span>
+  </div>
+  <div id="evhead"></div>
+  <div class="scroll"><table id="itemTable"><thead></thead><tbody></tbody></table></div>
+  <div class="empty" id="itemEmpty" hidden>조건에 맞는 품목이 없습니다.</div>
+  <div id="restore"></div>
+</section>
+
+<section class="panel" id="p-mplan">
+  <div class="tiles" id="mTiles"></div>
+  <div class="sec">
+    <h2>예산 구성</h2>
+    <p class="lead">올리브영 12월 마케팅 총합, VAT 별도 기준</p>
+    <div class="budgetbar" id="bbar"></div>
+    <div class="blegend" id="blegend"></div>
+  </div>
+  <div class="sec">
+    <h2>채널별 집행</h2>
+    <p class="lead">제품 칩을 누르면 품목 탭에서 해당 상품을 찾아줍니다</p>
+    <div class="chcards" id="channels"></div>
+  </div>
+  <div class="sec">
+    <h2>12월 주력 상품</h2>
+    <p class="lead">마케팅 플랜 탭의 &lt;12월 상품 리스트&gt; 9종</p>
+    <div class="focus" id="focus"></div>
+  </div>
+  <div class="sec">
+    <h2>바이럴 집행 상세</h2>
+    <p class="lead">국내 바이럴 36,000,000원의 내역</p>
+    <div class="scroll"><table id="viralTable"></table></div>
+  </div>
+  <div class="sec">
+    <h2>인플루언서 섭외 리스트</h2>
+    <p class="lead" id="infLead">—</p>
+    <div class="scroll"><table id="infTable"></table></div>
+  </div>
+  <div class="sec">
+    <h2>메모</h2>
+    <div class="cmt" id="mcomment"></div>
+  </div>
+</section>
+
+<footer>
+  출처: 구글 시트 &lt;26년 12월 행사기획&gt; · 행사 일정 탭(gid 734696047) · 마케팅 플랜 탭(gid 643277018) · 기준일 2026-12-08<br>
+  진행 여부가 &lt;확정&gt;이 아닌 행이라도 행사매가가 입력된 품목은 포함했습니다. PPM은 12월 상시 운영가로 전 품목에 적용됩니다. 마케팅 플랜 금액은 VAT 별도입니다.<br>
+  이 페이지에서 고친 내용은 시트에 반영되지 않습니다. 시트에도 남기려면 <b>편집 내용 복사</b>로 가져가세요.
+</footer>
+
+<div class="overlay" id="modal" hidden><div class="modal" id="mbox"></div></div>
+
+</div>
+
+<script>
+const BASE_ITEMS = [{"id":1,"code":"A000000244985","barcode":"8809948524133","name":"비비랩 저분자콜라겐S 30포 더블용량 기획(60일분)","normal":"38,800","deals":{"otA":{"price":"19,700","status":"확정","rate":"49%","note":"올영세일 / 12.4"},"sale":{"price":"22,900","status":"확정","rate":"40%","note":""},"ppm":{"price":"29,800","status":"","rate":"23%","note":""},"otB":{"price":"26,900","status":"확정","rate":"30%","note":"12/17"}}},{"id":2,"code":"A000000233416","barcode":"8809948528575","name":"비비랩 유기농 올리브레몬 듀얼샷 10+1포","normal":"19,800","deals":{"otA":{"price":"16,900","status":"확정","rate":"14%","note":"12/9"},"sale":{"price":"16,900","status":"확정","rate":"14%","note":"연말 웰니스 위크"},"ppm":{"price":"18,400","status":"","rate":"7%","note":""}}},{"id":3,"code":"A000000233416","barcode":"8809948528766","name":"비비랩 유기농 올리브토마토 듀얼샷 20g x 10+1포","normal":"19,800","deals":{"otA":{"price":"16,900","status":"확정","rate":"14%","note":"12/9"},"sale":{"price":"16,900","status":"확정","rate":"14%","note":"연말 웰니스 위크"},"ppm":{"price":"18,900","status":"","rate":"4%","note":""}}},{"id":4,"code":"A000000233416","barcode":"8809948526458","name":"비비랩 유기농 올리브레몬 듀얼샷 10포","normal":"19,800","deals":{"otA":{"price":"16,900","status":"확정","rate":"14%","note":"12/9"},"sale":{"price":"16,900","status":"확정","rate":"14%","note":"연말 웰니스 위크"},"ppm":{"price":"18,400","status":"","rate":"7%","note":""}}},{"id":5,"code":"A000000221954","barcode":"8809948524416","name":"비비랩 퓨어 유기농 레몬즙 100% 10포 (10일분)","normal":"12,900","deals":{"plan":{"price":"12,300","status":"확정","rate":"4%","note":"1+1"},"sale":{"price":"10,970","status":"확정","rate":"14%","note":"연말 웰니스 위크 / 1+1"},"ppm":{"price":"12,900","status":"","rate":"0%","note":"1+1"}}},{"id":6,"code":"A000000221954","barcode":"8809948525345","name":"비비랩 유기농 레몬자몽즙 10포 (10일분)","normal":"12,900","deals":{"sale":{"price":"10,970","status":"확정","rate":"14%","note":"연말 웰니스 위크 / 1+1"},"ppm":{"price":"12,900","status":"","rate":"0%","note":"1+1"}}},{"id":7,"code":"A000000248072","barcode":"8809948527745","name":"비비랩 화이트 콜라겐 18+2포","normal":"14,900","deals":{"sale":{"price":"11,870","status":"확정","rate":"20%","note":""},"ppm":{"price":"12,900","status":"","rate":"13%","note":""}}},{"id":8,"code":"A000000248072","barcode":"8809948527554","name":"비비랩 화이트 콜라겐 30포","normal":"24,900","deals":{"sale":{"price":"16,500","status":"확정","rate":"33%","note":"OB 베러 웰니스 특가"},"ppm":{"price":"18,800","status":"","rate":"24%","note":""}}},{"id":9,"code":"A000000226019","barcode":"8809514642834","name":"비비랩 석류콜라겐S 14포 (2주분)","normal":"25,900","deals":{"sale":{"price":"24,610","status":"확정","rate":"4%","note":""},"ppm":{"price":"25,900","status":"","rate":"0%","note":"1+1"}}},{"id":10,"code":"A000000226019","barcode":"8809948525581","name":"비비랩 콜라겐 탱글 업 14포 (2주분)","normal":"25,900","deals":{"sale":{"price":"24,610","status":"확정","rate":"4%","note":""},"ppm":{"price":"25,900","status":"","rate":"0%","note":"1+1"}}},{"id":11,"code":"A000001002359","barcode":"8809948528032","name":"시카 콜라겐 밸런스샷14포","normal":"23,900","deals":{"sale":{"price":"17,820","status":"확정","rate":"25%","note":""},"ppm":{"price":"19,800","status":"","rate":"17%","note":""}}},{"id":12,"code":"A000001002360","barcode":"8809948528056","name":"히알루론산 워터 14포(건식)","normal":"23,900","deals":{"sale":{"price":"17,820","status":"확정","rate":"25%","note":""},"ppm":{"price":"19,800","status":"","rate":"17%","note":""}}},{"id":13,"code":"A000000261100","barcode":"8809948528254","name":"비비랩 비피더스 100억 밸런스 유산균 350 mg x 30캡슐","normal":"32,900","deals":{"sale":{"price":"29,930","status":"확정","rate":"9%","note":""},"ppm":{"price":"31,500","status":"","rate":"4%","note":""}}},{"id":14,"code":"A000000249952","barcode":"8809948527714","name":"비비랩 PDRN 글로우 필름 14포","normal":"19,500","deals":{"sale":{"price":"12,510","status":"확정","rate":"35%","note":""},"ppm":{"price":"13,900","status":"","rate":"28%","note":""}}},{"id":15,"code":"A000000226014","barcode":"8809948528667","name":"산리오 X 비비랩 석류콜라겐S 14포+6포 추가증정 단독기획(20일분)","normal":"25,900","deals":{"sale":{"price":"18,880","status":"확정","rate":"27%","note":""},"ppm":{"price":"21,700","status":"","rate":"16%","note":""}}},{"id":16,"code":"A000000248072","barcode":"8809948528650","name":"산리오 X 비비랩 화이트 콜라겐 3g 18+2포 (단케이스)","normal":"14,900","deals":{"sale":{"price":"11,870","status":"확정","rate":"20%","note":""},"ppm":{"price":"12,900","status":"","rate":"13%","note":""}}},{"id":17,"code":"A000000248066","barcode":"8809948527004","name":"비비랩 유기농 올리브엔 토마토 샷 20g x 10포","normal":"19,800","deals":{"otA":{"price":"16,900","status":"확정","rate":"14%","note":"12/9"},"sale":{"price":"17,010","status":"확정","rate":"14%","note":""},"ppm":{"price":"18,900","status":"","rate":"4%","note":""}}},{"id":18,"code":"A000000233416","barcode":"8809948527820","name":"비비랩 올리브 블러드 오렌지 듀얼샷 20g x 10포","normal":"25,800","deals":{"otA":{"price":"16,900","status":"확정","rate":"34%","note":"12/9"},"sale":{"price":"17,010","status":"확정","rate":"34%","note":""},"ppm":{"price":"18,900","status":"","rate":"26%","note":""}}},{"id":19,"code":"A000000233416","barcode":"8809948527813","name":"비비랩 유기농 올리브 석류 듀얼샷 20g x 10포","normal":"25,800","deals":{"otA":{"price":"16,900","status":"확정","rate":"34%","note":"12/9"},"sale":{"price":"17,010","status":"확정","rate":"34%","note":""},"ppm":{"price":"18,900","status":"","rate":"26%","note":""}}},{"id":20,"code":"A000000248064","barcode":"8809948527356","name":"비비랩 올리브 레몬 밸런스샷 7병","normal":"21,900","deals":{"plan":{"price":"15,600","status":"확정","rate":"28%","note":""},"sale":{"price":"14,790","status":"확정","rate":"32%","note":""},"ppm":{"price":"17,400","status":"","rate":"20%","note":""}}},{"id":21,"code":"A000000244985","barcode":"8809948527684","name":"비비랩 저분자 콜라겐 S 30포 + 10포(26.02)","normal":"21,900","deals":{"sale":{"price":"15,210","status":"확정","rate":"30%","note":""},"ppm":{"price":"16,900","status":"","rate":"22%","note":""}}},{"id":22,"code":"A000000244985","barcode":"8809514649451","name":"비비랩 저분자 콜라겐 S 30포 (1개월분)","normal":"21,900","deals":{"sale":{"price":"15,210","status":"확정","rate":"30%","note":""},"ppm":{"price":"16,900","status":"","rate":"22%","note":""},"otB":{"price":"13,900","status":"확정","rate":"36%","note":"12/17"}}},{"id":23,"code":"A000000190809","barcode":"8809514649482","name":"비비랩 비오틴 콜라겐 V 30포 (1개월분)","normal":"24,900","deals":{"sale":{"price":"16,070","status":"확정","rate":"35%","note":""},"ppm":{"price":"18,900","status":"","rate":"24%","note":""}}},{"id":24,"code":"A000000190804","barcode":"8809514649420","name":"비비랩 판토텐산 콜라겐 T 30포 (1개월분)","normal":"24,900","deals":{"sale":{"price":"16,070","status":"확정","rate":"35%","note":""},"ppm":{"price":"18,900","status":"","rate":"24%","note":""}}},{"id":25,"code":"A000000190808","barcode":"8809514649468","name":"비비랩 글루타치온콜라겐 W 30포 (1개월분)","normal":"24,900","deals":{"sale":{"price":"16,070","status":"확정","rate":"35%","note":""},"ppm":{"price":"18,900","status":"","rate":"24%","note":""}}},{"id":26,"code":"A000000250124","barcode":"8809948523488","name":"비비랩 비오틴콜라겐V 에코패키지 (100일분)","normal":"63,000","deals":{"ppm":{"price":"56,000","status":"","rate":"11%","note":""}}},{"id":27,"code":"A000000250122","barcode":"8809948523495","name":"비비랩 글루타치온콜라겐W 에코패키지 (100일분)","normal":"63,000","deals":{"ppm":{"price":"56,000","status":"","rate":"11%","note":""}}},{"id":28,"code":"A000000244985","barcode":"8809948527059","name":"비비랩 저분자 콜라겐 S 30포 더블 기획 (+10포 증정)","normal":"38,800","deals":{"otA":{"price":"19,700","status":"확정","rate":"49%","note":"12/4"},"sale":{"price":"22,900","status":"확정","rate":"40%","note":"연말 웰니스 위크"},"ppm":{"price":"29,800","status":"","rate":"23%","note":""}}},{"id":29,"code":"A000000137214","barcode":"8809514641660","name":"비비랩 히알루론산 30캡슐 (1개월분)","normal":"19,900","deals":{"sale":{"price":"15,110","status":"확정","rate":"24%","note":""},"ppm":{"price":"15,900","status":"","rate":"20%","note":""}}},{"id":30,"code":"A000000142812","barcode":"8809514642223","name":"비비랩 저분자콜라겐 유산균 50포 (25일분) (온)","normal":"17,900","deals":{"sale":{"price":"13,210","status":"확정","rate":"26%","note":""},"ppm":{"price":"13,900","status":"","rate":"22%","note":""}}},{"id":31,"code":"A000000153640","barcode":"8809514644142","name":"비비랩 더 엘라스틴 30포 (1개월분)","normal":"27,900","deals":{"sale":{"price":"18,910","status":"확정","rate":"32%","note":""},"ppm":{"price":"19,900","status":"","rate":"28%","note":""}}},{"id":32,"code":"A000000217640","barcode":"8809948522481","name":"비비랩 프로바이오틱스 더블유 이너케어 30캡슐 (1개월분)","normal":"19,900","deals":{"sale":{"price":"16,060","status":"확정","rate":"19%","note":""},"ppm":{"price":"16,900","status":"","rate":"15%","note":""}}},{"id":33,"code":"A000000219031","barcode":"8809948524959","name":"비비랩 카무트효소 20포 (20일분)","normal":"13,900","deals":{"sale":{"price":"9,920","status":"확정","rate":"28%","note":""},"ppm":{"price":"10,900","status":"","rate":"21%","note":""}}},{"id":34,"code":"A000000224662","barcode":"8809948525321","name":"비비랩 파로 효소 밸런스 20포 (20일분)","normal":"14,900","deals":{"sale":{"price":"11,310","status":"확정","rate":"24%","note":""},"ppm":{"price":"11,900","status":"","rate":"20%","note":""}}},{"id":35,"code":"A000000147604","barcode":"8809514643541","name":"비비랩 석류콜라겐S 14포*4입 세트 (8주분) (온)","normal":"77,200","deals":{"sale":{"price":"44,910","status":"확정","rate":"41%","note":""},"ppm":{"price":"49,900","status":"","rate":"35%","note":""}}},{"id":36,"code":"A000000225323","barcode":"8809948522078","name":"비비랩 멀티비타민 슈퍼샷 1병(1일분)","normal":"3,900","deals":{"sale":{"price":"3,790","status":"확정","rate":"2%","note":""},"ppm":{"price":"3,900","status":"","rate":"0%","note":"1+1"}}},{"id":37,"code":"A000000225326","barcode":"8809948523501","name":"비비랩 밀크씨슬 파워샷 1병(1일분)","normal":"3,900","deals":{"sale":{"price":"3,790","status":"확정","rate":"2%","note":""},"ppm":{"price":"3,900","status":"","rate":"0%","note":"1+1"}}},{"id":38,"code":"A000000218118","barcode":"8809948524652","name":"비비랩 애사비 탱글포켓 20g*14포(2주분)","normal":"13,900","deals":{"sale":{"price":"12,260","status":"확정","rate":"11%","note":""},"ppm":{"price":"12,900","status":"","rate":"7%","note":""}}},{"id":39,"code":"A000000226014","barcode":"8809948527424","name":"비비랩 콜라겐 탱글 업14포(+6포 증정기획)","normal":"25,900","deals":{"sale":{"price":"17,090","status":"확정","rate":"34%","note":""},"ppm":{"price":"21,900","status":"","rate":"15%","note":""}}},{"id":40,"code":"A000000240637","barcode":"8809948527233","name":"비비랩 콜라겐 스틱 세트(석류 14포+탱글 업 14포)","normal":"35,800","deals":{"sale":{"price":"23,910","status":"확정","rate":"33%","note":""},"ppm":{"price":"27,800","status":"","rate":"22%","note":""}}},{"id":41,"code":"A000000230209","barcode":"8809948525741","name":"비비랩 푸룬 비움 젤리 14포 (2주분)","normal":"25,900","deals":{"plan":{"price":"14,900","status":"확정","rate":"42%","note":""},"sale":{"price":"14,000","status":"확정","rate":"45%","note":""},"ppm":{"price":"15,900","status":"","rate":"38%","note":""}}},{"id":42,"code":"A000000229725","barcode":"8809948520678","name":"비비랩 더 콜라겐 더블케어 30포(1개월분)","normal":"32,000","deals":{"sale":{"price":"23,660","status":"확정","rate":"26%","note":""},"ppm":{"price":"24,900","status":"","rate":"22%","note":""}}},{"id":43,"code":"A000000170575","barcode":"8809514646153","name":"비비랩 글루타치온C 30포 (1개월분)","normal":"23,900","deals":{"sale":{"price":"17,910","status":"확정","rate":"25%","note":""},"ppm":{"price":"19,900","status":"","rate":"16%","note":""}}},{"id":44,"code":"A000000207988","barcode":"8809948523105","name":"비비랩 파인애플 효소 30포 (30일분)","normal":"21,500","deals":{"sale":{"price":"15,110","status":"확정","rate":"29%","note":""},"ppm":{"price":"15,900","status":"","rate":"26%","note":""}}},{"id":45,"code":"A000000213603","barcode":"8809948523051","name":"비비랩 먹는 레티놀 C 1000 30포 (15일분)","normal":"21,500","deals":{"sale":{"price":"13,910","status":"확정","rate":"35%","note":""},"ppm":{"price":"18,300","status":"","rate":"14%","note":""}}},{"id":46,"code":"A000000233608","barcode":"8809948524843","name":"비비랩 슬림핏 혈당컷 츄어블","normal":"30,000","deals":{"sale":{"price":"14,930","status":"확정","rate":"50%","note":""},"ppm":{"price":"19,900","status":"","rate":"33%","note":""}}},{"id":47,"code":"A000000244996","barcode":"8809948527158","name":"비비랩 피쿠알 엑스트라버진 올리브오일 캡슐 30포","normal":"33,000","deals":{"sale":{"price":"25,110","status":"확정","rate":"23%","note":""},"ppm":{"price":"27,900","status":"","rate":"15%","note":""}}},{"id":48,"code":"A000000219028","barcode":"8809948524027","name":"뉴트리원라이프 식물성 멜라토닌함유 멜라렉스 450mg*30정(30일분)","normal":"16,900","deals":{"sale":{"price":"15,110","status":"확정","rate":"10%","note":""},"ppm":{"price":"15,900","status":"","rate":"5%","note":""}}},{"id":49,"code":"A000000219025","barcode":"8809514649086","name":"뉴트리원라이프 올인원 종합비타민 이뮨샷 14병(14일분)","normal":"38,000","deals":{"sale":{"price":"31,160","status":"확정","rate":"18%","note":""},"ppm":{"price":"32,800","status":"","rate":"13%","note":""}}},{"id":50,"code":"A000000219030","barcode":"8809948524171","name":"뉴트리원라이프 혈당 · 혈행 · 간 토탈케어 500mg*60정(30일분)","normal":"35,500","deals":{"sale":{"price":"32,210","status":"확정","rate":"9%","note":""},"ppm":{"price":"33,900","status":"","rate":"4%","note":""}}},{"id":51,"code":"A000000219036","barcode":"8809948524997","name":"뉴트리원라이프 지속성 비타민C 1,000mg*30정(30일분)","normal":"23,900","deals":{"sale":{"price":"20,430","status":"확정","rate":"14%","note":""},"ppm":{"price":"21,500","status":"","rate":"10%","note":""}}},{"id":52,"code":"A000000145002","barcode":"8809514642209","name":"뉴트리원라이프 비오틴 블랙 5000 30정 (1개월분) (온)","normal":"18,900","deals":{"sale":{"price":"14,160","status":"확정","rate":"25%","note":""},"ppm":{"price":"14,900","status":"","rate":"21%","note":""}}},{"id":53,"code":"A000000137220","barcode":"8809514641622","name":"뉴트리원라이프 더블업 보스웰리아 30정 (1개월분) (온)","normal":"19,800","deals":{"sale":{"price":"14,160","status":"확정","rate":"28%","note":""},"ppm":{"price":"14,900","status":"","rate":"24%","note":""}}},{"id":54,"code":"A000000216654","barcode":"8809948520432","name":"뉴트리원라이프 관절연골엔 뮤코다당단백 콘드로이친 1200mg (30일분)","normal":"29,800","deals":{"sale":{"price":"24,610","status":"확정","rate":"17%","note":""},"ppm":{"price":"25,900","status":"","rate":"13%","note":""}}},{"id":55,"code":"A000000217649","barcode":"8809514642773","name":"뉴트리원라이프 브레인 알파 피에스 (15일분)","normal":"22,400","deals":{"sale":{"price":"17,010","status":"확정","rate":"24%","note":""},"ppm":{"price":"18,900","status":"","rate":"15%","note":""}}},{"id":56,"code":"A000000226412","barcode":"8809948520074","name":"뉴트리원라이프 리포좀 비타민C 골드 (1개월분) (27년 1월 OK)","normal":"23,900","deals":{"sale":{"price":"20,430","status":"확정","rate":"14%","note":""},"ppm":{"price":"21,500","status":"","rate":"10%","note":""}}},{"id":57,"code":"A000000226401","barcode":"8809514642285","name":"면역 \u0026 프로폴리스 500mg*30캡슐(1개월분) (26년 12월 OK)","normal":"13,000","deals":{"sale":{"price":"11,310","status":"확정","rate":"13%","note":""},"ppm":{"price":"11,900","status":"","rate":"8%","note":""}}},{"id":58,"code":"A000000226410","barcode":"8809514644760","name":"뉴트리원라이프 더 건강한 대마종자유100 800mg*30캡슐 (1개월분) (27년 3월 OK)","normal":"22,900","deals":{"sale":{"price":"17,010","status":"확정","rate":"25%","note":""},"ppm":{"price":"17,900","status":"","rate":"21%","note":""}}},{"id":59,"code":"A000000226406","barcode":"8809514643435","name":"뉴트리원라이프 건강한 요로엔 크랜베리 500mg*60캡슐 (1개월분) (27년 2월 OK)","normal":"29,900","deals":{"sale":{"price":"24,210","status":"확정","rate":"19%","note":""},"ppm":{"price":"26,900","status":"","rate":"10%","note":""}}},{"id":60,"code":"A000000137212","barcode":"8809514641691","name":"뉴트리원라이프 비타민D3 3000IU 60캡슐 (2개월분) (27년 2월 OK 중단품목, 재개 필요)","normal":"19,800","deals":{"sale":{"price":"13,410","status":"확정","rate":"32%","note":""},"ppm":{"price":"14,900","status":"","rate":"24%","note":""}}},{"id":61,"code":"A000000132713","barcode":"8809549773886","name":"뉴트리원라이프 프리미엄 프리바이오틱스 30포 (1개월분)","normal":"12,800","deals":{"sale":{"price":"8,360","status":"확정","rate":"34%","note":""},"ppm":{"price":"8,800","status":"","rate":"31%","note":""}}},{"id":62,"code":"A000000149092","barcode":"8809514642131","name":"뉴트리원라이프 어골칼슘\u0026마그네슘 비타민D 60정 (1개월분) (온)","normal":"25,400","deals":{"sale":{"price":"17,010","status":"확정","rate":"33%","note":""},"ppm":{"price":"17,900","status":"","rate":"29%","note":""}}},{"id":63,"code":"A000000229051","barcode":"8809948525277","name":"뉴트리원라이프 올인원 멀티비타민 미네랄 21(1개월분)","normal":"10,900","deals":{"sale":{"price":"9,880","status":"확정","rate":"9%","note":""},"ppm":{"price":"10,400","status":"","rate":"4%","note":""}}},{"id":64,"code":"A000000228922","barcode":"8809948525529","name":"뉴트리원라이프 올인원 멀티팩 이뮨 플러스(1개월분)","normal":"33,900","deals":{"sale":{"price":"30,310","status":"확정","rate":"10%","note":""},"ppm":{"price":"31,900","status":"","rate":"5%","note":""}}},{"id":65,"code":"A000000221972","barcode":"8809514646382","name":"비타슈넬 바이탈업 에너지부스터","normal":"29,000","deals":{"sale":{"price":"23,660","status":"확정","rate":"18%","note":""},"ppm":{"price":"24,900","status":"","rate":"14%","note":""}}},{"id":66,"code":"A000000221975","barcode":"8809514645897","name":"비타슈넬 이노시톨콜린 \u0026 엽산","normal":"29,000","deals":{"sale":{"price":"26,510","status":"확정","rate":"8%","note":""},"ppm":{"price":"27,900","status":"","rate":"3%","note":""}}},{"id":67,"code":"A000000221980","barcode":"8809948522993","name":"비타슈넬 칼마디 K 투엑스 PGA","normal":"37,500","deals":{"sale":{"price":"33,920","status":"확정","rate":"9%","note":""},"ppm":{"price":"35,700","status":"","rate":"4%","note":""}}},{"id":68,"code":"A000000221964","barcode":"8809948521927","name":"센토메가 초임계 알티지 오메가3 트리플","normal":"16,900","deals":{"sale":{"price":"14,160","status":"확정","rate":"16%","note":""},"ppm":{"price":"14,900","status":"","rate":"11%","note":""}}},{"id":69,"code":"A000000221965","barcode":"8809948523341","name":"센토메가 초임계 식물성 알티지 오메가3 DHA EPA+","normal":"18,500","deals":{"sale":{"price":"16,630","status":"확정","rate":"10%","note":""},"ppm":{"price":"17,500","status":"","rate":"5%","note":""}}},{"id":70,"code":"A000000210788","barcode":"8809948521651","name":"164 루테인지아잔틴GR 30캡슐 (1개월분)","normal":"22,900","deals":{"sale":{"price":"15,210","status":"확정","rate":"33%","note":""},"ppm":{"price":"16,900","status":"","rate":"26%","note":""}}},{"id":71,"code":"A000000210602","barcode":"8809948521668","name":"164 루테인지아잔틴 에이엑스 GR 30캡슐 (1개월분)","normal":"24,000","deals":{"sale":{"price":"19,380","status":"확정","rate":"19%","note":""},"ppm":{"price":"20,400","status":"","rate":"15%","note":""}}},{"id":72,"code":"A000000210603","barcode":"8809948521675","name":"164 루테인지아잔틴 알티지오메가3 GR 30캡슐 (1개월분)","normal":"26,000","deals":{"sale":{"price":"21,000","status":"확정","rate":"19%","note":""},"ppm":{"price":"22,100","status":"","rate":"15%","note":""}}},{"id":73,"code":"A000000219019","barcode":"8809948521682","name":"164 루테인지아잔틴 메모리케어 GR 700mg*30캡슐(30일분)","normal":"27,000","deals":{"sale":{"price":"17,770","status":"확정","rate":"34%","note":""},"ppm":{"price":"18,700","status":"","rate":"30%","note":""}}},{"id":74,"code":"A000000235071","barcode":"8809948522610","name":"164 루테인지아잔틴 메모리케어 GR 700mg*60캡슐 기획세트(60일분)","normal":"39,900","deals":{"sale":{"price":"33,160","status":"확정","rate":"16%","note":""},"ppm":{"price":"34,900","status":"","rate":"12%","note":""}}},{"id":75,"code":"A000000226359","barcode":"8809948521125","name":"비비랩 저분자 콜라겐 S 30포*2개입 선물세트 (2개월분) (온)","normal":"44,300","deals":{"sale":{"price":"40,610","status":"확정","rate":"8%","note":""},"ppm":{"price":"42,300","status":"","rate":"4%","note":""}}},{"id":76,"code":"A000000226372","barcode":"8809948521163","name":"비비랩 저분자콜라겐S\u0026글루타치온 콜라겐W 선물세트 (2개월분) (온)","normal":"47,300","deals":{"sale":{"price":"43,950","status":"확정","rate":"7%","note":""},"ppm":{"price":"45,300","status":"","rate":"4%","note":""}}},{"id":77,"code":"A000000141645","barcode":"8809514642384","name":"뉴트리원 프로\u0026프리바이오틱스 30포 (1개월분)","normal":"17,800","deals":{"sale":{"price":"13,320","status":"확정","rate":"25%","note":""},"ppm":{"price":"14,800","status":"","rate":"16%","note":""}}},{"id":78,"code":"A000000226375","barcode":"8809948520098","name":"뉴트리원라이프 리포좀 비타민C 골드 72정 선물세트 (72일분) (온)","normal":"43,000","deals":{"sale":{"price":"36,660","status":"확정","rate":"14%","note":""},"ppm":{"price":"39,000","status":"","rate":"9%","note":""}}},{"id":79,"code":"A000000244024","barcode":"8809948527110","name":"164 눈건강엔 루테인 지아잔틴 츄 30캡슐 (1개월분)","normal":"14,900","deals":{"sale":{"price":"8,910","status":"확정","rate":"40%","note":""},"ppm":{"price":"9,900","status":"","rate":"33%","note":""}}},{"id":80,"code":"A000000226663","barcode":"8809948521385","name":"비비랩 저분자콜라겐S 40포 리미티드 에디션","normal":"28,900","deals":{"sale":{"price":"15,210","status":"확정","rate":"47%","note":""},"ppm":{"price":"16,900","status":"","rate":"41%","note":""}}},{"id":81,"code":"A000000213606","barcode":"8809948524515","name":"비비랩 저분자콜라겐S 60포 어워즈 한정기획 (2024) (+콜라겐구미2포)","normal":"38,800","deals":{"ppm":{"price":"29,800","status":"","rate":"23%","note":""}}},{"id":82,"code":"A000000193119","barcode":"8809948521446","name":"비비랩 저분자콜라겐S 30포 더블기획 어워즈 한정기획 (2023) (10포미니 증정)","normal":"39,800","deals":{"ppm":{"price":"35,800","status":"","rate":"10%","note":""}}},{"id":83,"code":"A000000203733","barcode":"8809948523136","name":"비비랩 저분자콜라겐S 30포+미니10포 한정기획 (40일분)","normal":"21,900","deals":{"ppm":{"price":"17,600","status":"","rate":"19%","note":""}}},{"id":84,"code":"A000000217516","barcode":"8809948524973","name":"비비랩 저분자콜라겐S 60포+마스마룰즈 파우치 증정기획","normal":"38,800","deals":{"ppm":{"price":"29,800","status":"","rate":"23%","note":""}}},{"id":85,"code":"A000000231933","barcode":"8809948526397","name":"비비랩 저분자콜라겐S 30포*2EA(더블) + 아바타스타 슈 증정 기획","normal":"38,800","deals":{"otA":{"price":"19,700","status":"확정","rate":"49%","note":"12/4"},"sale":{"price":"22,900","status":"확정","rate":"40%","note":"연말 웰니스 위크"},"ppm":{"price":"29,800","status":"","rate":"23%","note":""}}},{"id":86,"code":"A000000201137","barcode":"8809948522474","name":"비비랩 콜라겐 구미 10포 (10일분)","normal":"12,900","deals":{"ppm":{"price":"9,900","status":"","rate":"23%","note":""}}},{"id":87,"code":"A000000244985","barcode":"8809948525901","name":"비비랩 저분자콜라겐S 30포 (+애사비탱글포켓 2포 증정기획)","normal":"21,900","deals":{"sale":{"price":"15,210","status":"확정","rate":"30%","note":""},"ppm":{"price":"16,900","status":"","rate":"22%","note":""}}},{"id":88,"code":"A000000210606","barcode":"8809948523471","name":"비비랩 저분자콜라겐S 에코패키지 (100일분)","normal":"56,000","deals":{"sale":{"price":"47,310","status":"확정","rate":"15%","note":""},"ppm":{"price":"49,800","status":"","rate":"11%","note":""}}},{"id":89,"code":"A000000226014","barcode":"8809948524454","name":"비비랩 석류콜라겐S 14포+6포 추가증정 단독기획(20일분)","normal":"25,900","deals":{"sale":{"price":"18,880","status":"확정","rate":"27%","note":""},"ppm":{"price":"21,700","status":"","rate":"16%","note":""}}},{"id":90,"code":"A000000231929","barcode":"8809948526526","name":"비비랩 석류콜라겐+ 아바타스타 슈 증정 기획","normal":"25,900","deals":{"sale":{"price":"14,000","status":"확정","rate":"45%","note":""},"ppm":{"price":"15,900","status":"","rate":"38%","note":""}}},{"id":91,"code":"A000000226019","barcode":"8809948525413","name":"비비랩 이뮨 알로에 14포 (2주분)","normal":"25,900","deals":{"sale":{"price":"14,000","status":"확정","rate":"45%","note":""},"ppm":{"price":"15,900","status":"","rate":"38%","note":""}}},{"id":92,"code":"A000000229720","barcode":"8809948525932","name":"비비랩 제로루틴 알파CD 3200(14포)","normal":"13,900","deals":{"sale":{"price":"9,950","status":"확정","rate":"28%","note":""},"ppm":{"price":"11,700","status":"","rate":"15%","note":""}}},{"id":93,"code":"A000000221954","barcode":"8809948525352","name":"비비랩 유기농 레몬애사비 10포 (10일분)","normal":"12,900","deals":{"sale":{"price":"10,970","status":"확정","rate":"14%","note":"연말 웰니스 위크"},"ppm":{"price":"12,900","status":"","rate":"0%","note":"1+1"}}},{"id":94,"code":"A000000221954","barcode":"8809948525550","name":"비비랩 유기농 푸룬 100% 10포 (10일분)","normal":"12,900","deals":{"sale":{"price":"10,970","status":"확정","rate":"14%","note":"연말 웰니스 위크"},"ppm":{"price":"12,900","status":"","rate":"0%","note":"1+1"}}},{"id":95,"code":"A000000230207","barcode":"8809948526045","name":"비비랩 올리브오일 10포 (10일분)","normal":"12,900","deals":{"sale":{"price":"8,910","status":"확정","rate":"30%","note":""},"ppm":{"price":"9,900","status":"","rate":"23%","note":""}}},{"id":96,"code":"A000000240475","barcode":"8809948526786","name":"비비랩 효소 밀크티맛 20포 (20일분)","normal":"14,900","deals":{"sale":{"price":"10,970","status":"확정","rate":"26%","note":""},"ppm":{"price":"12,900","status":"","rate":"13%","note":""}}},{"id":97,"code":"A000000240475","barcode":"8809948526809","name":"비비랩 효소 말차라떼맛 20포 (20일분)","normal":"14,900","deals":{"sale":{"price":"10,970","status":"확정","rate":"26%","note":""},"ppm":{"price":"12,900","status":"","rate":"13%","note":""}}},{"id":98,"code":"A000000150034","barcode":"8809514642735","name":"뉴트리원라이프 루테인지아잔틴164 플러스 120캡슐 선물세트 (4개월분) (온)","normal":"79,900","deals":{"sale":{"price":"44,910","status":"확정","rate":"43%","note":""},"ppm":{"price":"49,900","status":"","rate":"37%","note":""}}},{"id":99,"code":"A000000149072","barcode":"8809514642186","name":"뉴트리원라이프 알티지오메가루테인 90캡슐 선물세트 (3개월분) (온)","normal":"36,900","deals":{"sale":{"price":"30,310","status":"확정","rate":"17%","note":""},"ppm":{"price":"31,900","status":"","rate":"13%","note":""}}},{"id":100,"code":"A000000226376","barcode":"8809514647280","name":"뉴트리원라이프 프로\u0026프리바이오틱스 30포*3개입 (3개월분) (온)","normal":"53,000","deals":{"sale":{"price":"39,200","status":"확정","rate":"26%","note":""},"ppm":{"price":"49,000","status":"","rate":"7%","note":""}}},{"id":101,"code":"A000000235925","barcode":"8809514645811","name":"뉴트리원 코코칼슘젤리 10포(10일분)","normal":"14,900","deals":{"sale":{"price":"9,940","status":"확정","rate":"33%","note":""},"ppm":{"price":"12,900","status":"","rate":"13%","note":""}}},{"id":102,"code":"A000000235922","barcode":"8809948525673","name":"골든타임 웰키즈 30정(15일분)","normal":"35,900","deals":{"sale":{"price":"17,800","status":"확정","rate":"50%","note":""},"ppm":{"price":"28,700","status":"","rate":"20%","note":""}}},{"id":103,"code":"A000000201765","barcode":"8809948522825","name":"비비랩 사이클 다이어트 그린 혈당컷 부스터 5병 (5일분)","normal":"26,900","deals":{"ppm":{"price":"17,900","status":"","rate":"33%","note":""}}},{"id":104,"code":"A000000201764","barcode":"8809948522764","name":"비비랩 사이클 다이어트 퍼플 10포 (10일분)","normal":"24,900","deals":{"ppm":{"price":"18,900","status":"","rate":"24%","note":""}}},{"id":105,"code":"A000000253863","barcode":"8809948525154","name":"뉴트리원라이프 루피니빈100%","normal":"7,700","deals":{"sale":{"price":"6,210","status":"확정","rate":"19%","note":""},"ppm":{"price":"6,900","status":"","rate":"10%","note":""}}},{"id":106,"code":"A000000253838","barcode":"8809948524874","name":"뉴트리원라이프 유기농 레몬생강즙 20g x 14포","normal":"14,900","deals":{"sale":{"price":"7,010","status":"확정","rate":"52%","note":""},"ppm":{"price":"7,450","status":"","rate":"50%","note":""}}},{"id":107,"code":"A000000253870","barcode":"8809948526069","name":"뉴트리원라이프 유기농 동결건조 컬리케일 100% 30포","normal":"29,000","deals":{"sale":{"price":"24,700","status":"확정","rate":"14%","note":""},"ppm":{"price":"26,000","status":"","rate":"10%","note":""}}},{"id":108,"code":"A000000253894","barcode":"8809948526373","name":"비비랩 애사비 탱글 스틱 20g *12포","normal":"15,900","deals":{"ppm":{"price":"10,900","status":"","rate":"31%","note":""}}},{"id":109,"code":"A000000253898","barcode":"8809948527332","name":"비비랩 올리브 레몬 밸런스샷 1병","normal":"3,900","deals":{"plan":{"price":"3,710","status":"확정","rate":"4%","note":"2+1"},"sale":{"price":"3,320","status":"확정","rate":"14%","note":""},"ppm":{"price":"3,900","status":"","rate":"0%","note":"2+1"}}},{"id":110,"code":"A000000261086","barcode":"8809948528216","name":"비비랩 데일리 밸런스 유산균 2 g x 30포","normal":"16,900","deals":{"sale":{"price":"14,100","status":"확정","rate":"16%","note":""},"ppm":{"price":"16,200","status":"","rate":"4%","note":""}}},{"id":111,"code":"A000000261097","barcode":"8809948528223","name":"비비랩 슬림 밸런스 유산균 2 g x 30포","normal":"18,900","deals":{"sale":{"price":"15,840","status":"확정","rate":"16%","note":""},"ppm":{"price":"18,200","status":"","rate":"3%","note":""}}}];
+let ITEMS = [];
+let SEL = null;   /* 캘린더에서 고른 행사 id */
+
+/* 편집 내용 — 페이지가 스스로 새 버전을 올릴 때 이 블록만 갈아끼웁니다. */
+let EDITS = /*EDITS_START*/{"ts":0,"events":{},"items":{},"products":{},"newItems":[],"todos":[]}/*EDITS_END*/;
+
+/* 시트에서 읽은 원본 행사 */
+const BASE_EVENTS = [
+  {id:'ppm',    name:'12월 PPM', kind:'상시', start:'2026-11-29', end:'2026-12-30', c:'--e1-fg',  bg:'--e1-bg',  desc:'12월 상시 운영 행사가'},
+  {id:'sale',   name:'올영세일',  kind:'대형', start:'2026-11-29', end:'2026-12-05', c:'--e2-fg', bg:'--e2-bg', desc:'연말 웰니스 위크'},
+  {id:'ot1204', name:'오특 12/4',  kind:'오특', start:'2026-12-04', end:'2026-12-04', c:'--e3-fg',   bg:'--e3-bg',   desc:'오늘의 특가 (1일)'},
+  {id:'ot1209', name:'오특 12/9',  kind:'오특', start:'2026-12-09', end:'2026-12-09', c:'--e3-fg',   bg:'--e3-bg',   desc:'오늘의 특가 (1일)'},
+  {id:'ot1217', name:'오특 12/17', kind:'오특', start:'2026-12-17', end:'2026-12-17', c:'--e3-fg',   bg:'--e3-bg',   desc:'오늘의 특가 (1일)'},
+  {id:'plan',   name:'기획전',    kind:'기획', start:'2026-12-21', end:'2026-12-30', c:'--e4-fg', bg:'--e4-bg', desc:'연말 기획전'}
+];
+const COLORS = [
+  {c:'--e1-fg',  bg:'--e1-bg',  label:'파랑'},
+  {c:'--e2-fg', bg:'--e2-bg', label:'초록'},
+  {c:'--e3-fg',   bg:'--e3-bg',   label:'주황'},
+  {c:'--e4-fg', bg:'--e4-bg', label:'보라'}
+];
+const KINDS = ['상시','대형','오특','기획','기타'];
+const TODAY = '2026-12-08';
+const PH = '행사 내용 미입력 — 카드의 편집 또는 시트 「행사 내용」 탭에서 입력';
+
+/* ── 유틸 ── */
+const pct = s => { const n = parseInt(String(s||'').replace(/[^0-9]/g,''),10); return isNaN(n)?0:n; };
+const D   = s => new Date(s+'T00:00:00');
+const key = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const inRange = (k,e) => k>=e.start && k<=e.end;
+const md = s => s.slice(5).replace('-','/');
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function $(id){ return document.getElementById(id); }
+
+/* ── 상태 조립 ── */
+let EVENTS = [], EV = {}, byEvent = {}, S = {};
+
+function buildEvents(){
+  const out = [];
+  BASE_EVENTS.forEach(b=>{
+    const p = EDITS.events[b.id] || {};
+    if(p.hidden) return;
+    out.push(Object.assign({}, b, p, {id:b.id, base:true}));
+  });
+  Object.keys(EDITS.events).forEach(id=>{
+    const p = EDITS.events[id];
+    if(!p.added || p.hidden) return;
+    const col = COLORS[(p.ci||0) % COLORS.length];
+    out.push(Object.assign({id:id, kind:'기타', desc:'', c:col.c, bg:col.bg}, p, {base:false}));
+  });
+  out.forEach(e=>{ e.content=(e.content||'').trim(); e.owner=(e.owner||'').trim(); e.memo=(e.memo||'').trim(); });
+  out.sort((a,b)=> a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.name.localeCompare(b.name));
+  EVENTS = out;
+  EV = {}; EVENTS.forEach(e=>EV[e.id]=e);
+}
+
+function dealEventId(k, d){
+  if(k==='ppm')  return 'ppm';
+  if(k==='sale') return 'sale';
+  if(k==='plan') return 'plan';
+  const n = (d.note||'').replace(/\s/g,'');
+  if(/12[./]17/.test(n)) return 'ot1217';
+  if(/12[./]9(?!\d)/.test(n)) return 'ot1209';
+  if(/12[./]4(?!\d)/.test(n)) return 'ot1204';
+  return k==='otB' ? 'ot1217' : 'ot1204';
+}
+
+/* 시트 품목 + 직접 추가한 품목, 숨긴 품목 제외 */
+function baseOf(id){
+  const b = BASE_ITEMS.filter(x=>String(x.id)===String(id))[0];
+  if(b) return b;
+  return (EDITS.newItems||[]).filter(x=>String(x.id)===String(id))[0] || null;
+}
+function buildItems(){
+  const out = [];
+  const take = (b, isBase)=>{
+    const p = EDITS.products[b.id] || {};
+    if(p.hidden) return;
+    out.push({
+      id: b.id, code: b.code, barcode: b.barcode,
+      name:   p.name   != null ? p.name   : b.name,
+      normal: p.normal != null ? p.normal : b.normal,
+      deals:  b.deals || {}, base: isBase
+    });
+  };
+  BASE_ITEMS.forEach(b=>take(b,true));
+  (EDITS.newItems||[]).forEach(b=>take(b,false));
+  ITEMS = out;
+}
+
+function buildIndex(){
+  buildItems();
+  byEvent = {}; EVENTS.forEach(e=>byEvent[e.id]=[]);
+  ITEMS.forEach(it=>{
+    it.ev = {};
+    Object.keys(it.deals||{}).forEach(k=>{
+      const d = it.deals[k], eid = dealEventId(k,d);
+      if(!byEvent[eid]) return;
+      it.ev[eid] = Object.assign({}, d);
+    });
+  });
+  Object.keys(EDITS.items).forEach(k=>{
+    const p = EDITS.items[k], parts = k.split(':'), iid = parts[0], eid = parts[1];
+    const it = ITEMS.filter(x=>String(x.id)===iid)[0];
+    if(!it || !byEvent[eid]) return;
+    if(p.removed){ delete it.ev[eid]; return; }
+    it.ev[eid] = Object.assign({price:'',rate:'',status:'',note:''}, it.ev[eid], p);
+    it.ev[eid].edited = true;
+  });
+  ITEMS.forEach(it=>Object.keys(it.ev).forEach(eid=>byEvent[eid].push({item:it, deal:it.ev[eid]})));
+
+  S = {};
+  EVENTS.forEach(e=>{
+    const rows = byEvent[e.id], rates = rows.map(r=>pct(r.deal.rate)).filter(v=>v>0);
+    S[e.id] = {
+      n: rows.length,
+      max: rates.length?Math.max.apply(null,rates):0,
+      avg: rates.length?Math.round(rates.reduce((a,b)=>a+b,0)/rates.length):0,
+      fixed: rows.filter(r=>r.deal.status==='확정').length
+    };
+  });
+}
+
+const spanText = e => e.start===e.end
+  ? md(e.start)+' (1일)'
+  : md(e.start)+' – '+md(e.end)+' ('+(Math.round((D(e.end)-D(e.start))/864e5)+1)+'일)';
+
+/* ── 저장 ── */
+const M1 = '/*'+'EDITS_START'+'*/', M2 = '/*'+'EDITS_END'+'*/';
+const RX = new RegExp(M1.replace(/[*\/]/g,'\\$&') + '[\\s\\S]*?' + M2.replace(/[*\/]/g,'\\$&'));
+const LSKEY = 'oy-2612-edits';
+let ART, SRC = null, saveTimer = null, mode = '';
+
+function hasEdits(){
+  return Object.keys(EDITS.events).length + Object.keys(EDITS.items).length +
+         Object.keys(EDITS.products).length + (EDITS.newItems||[]).length + (EDITS.todos||[]).length > 0;
+}
+function setSave(cls, txt){
+  const el = $('savest'); el.className = 'st' + (cls?' '+cls:''); $('savetxt').textContent = txt;
+}
+async function getArtifact(){
+  if(ART !== undefined) return ART;
+  try{ ART = (window.claude && window.claude.use) ? await window.claude.use('artifact') : null; }
+  catch(e){ ART = null; }
+  return ART;
+}
+async function getSource(){
+  if(SRC) return SRC;
+  try{
+    const r = await fetch(location.href, {cache:'no-store'});
+    const t = await r.text();
+    if(/^\s*<!DOCTYPE/i.test(t) && RX.test(t)) SRC = t;
+  }catch(e){}
+  return SRC;
+}
+function queueSave(){
+  EDITS.ts = Date.now();
+  try{ localStorage.setItem(LSKEY, JSON.stringify(EDITS)); }catch(e){}
+  setSave('busy','저장 중…');
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(doSave, 2500);
+}
+/* ── GitHub Pages 배포본: edits.json 으로 함께 저장 ── */
+const GH = {owner:'tpdusl0915-del', repo:'oliveyoung-2612-calendar', branch:'main', path:'edits.json'};
+const GHKEY = 'oy-2612-gh-token';
+const onPages = /\.github\.io$/i.test(location.hostname);
+let ghPollTimer = null, ghBusy = false;
+
+function ghToken(){ try{ return localStorage.getItem(GHKEY) || ''; }catch(e){ return ''; } }
+function ghSetToken(v){
+  try{ v ? localStorage.setItem(GHKEY, v) : localStorage.removeItem(GHKEY); }catch(e){}
+  if($('btnGh')) $('btnGh').textContent = v ? 'GitHub 연결됨' : 'GitHub 연결';
+}
+function b64(s){
+  const b = new TextEncoder().encode(s); let x = '';
+  b.forEach(c=>{ x += String.fromCharCode(c); });
+  return btoa(x);
+}
+function ghApi(){ return 'https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/'+GH.path; }
+function ghRawUrl(){
+  return 'https://raw.githubusercontent.com/'+GH.owner+'/'+GH.repo+'/'+GH.branch+'/'+GH.path+'?t='+Date.now();
+}
+function normEdits(o){
+  return Object.assign({ts:0,events:{},items:{},products:{},newItems:[],todos:[]}, o||{});
+}
+/* 저장소의 최신 편집본을 읽어 내 것보다 새로우면 반영 */
+async function ghPull(){
+  if(ghBusy) return false;
+  try{
+    const r = await fetch(ghRawUrl(), {cache:'no-store'});
+    if(!r.ok) return false;
+    const o = await r.json();
+    if(!o || typeof o !== 'object') return false;
+    if((o.ts||0) <= (EDITS.ts||0)) return false;
+    EDITS = normEdits(o);
+    try{ localStorage.setItem(LSKEY, JSON.stringify(EDITS)); }catch(e){}
+    renderAll();
+    setSave('ok','다른 사람의 최신 수정 반영됨 · '+new Date().toLocaleTimeString('ko-KR'));
+    return true;
+  }catch(e){ return false; }
+}
+async function ghPush(){
+  const tk = ghToken();
+  if(!tk) return 'notoken';
+  const h = {'Authorization':'Bearer '+tk, 'Accept':'application/vnd.github+json'};
+  let sha = null;
+  try{
+    const g = await fetch(ghApi()+'?ref='+GH.branch+'&t='+Date.now(), {headers:h, cache:'no-store'});
+    if(g.ok) sha = (await g.json()).sha;
+    else if(g.status === 401 || g.status === 403) return 'auth';
+  }catch(e){ return 'net'; }
+  const body = {
+    message: '행사 캘린더 편집 · ' + new Date().toLocaleString('ko-KR'),
+    content: b64(JSON.stringify(EDITS)),
+    branch: GH.branch
+  };
+  if(sha) body.sha = sha;
+  try{
+    const p = await fetch(ghApi(), {
+      method:'PUT',
+      headers: Object.assign({'Content-Type':'application/json'}, h),
+      body: JSON.stringify(body)
+    });
+    if(p.ok) return 'ok';
+    if(p.status === 401 || p.status === 403) return 'auth';
+    if(p.status === 409 || p.status === 422) return 'conflict';
+    return 'fail';
+  }catch(e){ return 'net'; }
+}
+async function ghBoot(){
+  $('btnGh').hidden = false;
+  $('btnGh').textContent = ghToken() ? 'GitHub 연결됨' : 'GitHub 연결';
+  await ghPull();
+  if(!hasEdits()) setSave('', '편집한 내용 없음');
+  if(ghPollTimer) clearInterval(ghPollTimer);
+  ghPollTimer = setInterval(()=>{ if(!document.hidden && $('modal').hidden) ghPull(); }, 20000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) ghPull(); });
+}
+function openGh(){
+  const has = !!ghToken();
+  $('mbox').innerHTML =
+    '<h2>GitHub 연결</h2>'+
+    '<p class="note">이 페이지는 <b>'+esc(GH.owner+'/'+GH.repo)+'</b> 저장소의 <b>edits.json</b>에 수정 내용을 저장합니다. '+
+    '토큰을 넣은 사람만 저장할 수 있고, 저장하면 20초 안에 이 주소를 열어 둔 모든 사람 화면에 반영됩니다. '+
+    '토큰은 이 브라우저에만 보관되고 저장소에는 올라가지 않습니다.</p>'+
+    '<div class="field"><label for="gh_t">GitHub 토큰 (contents: write)</label>'+
+    '<input id="gh_t" type="password" placeholder="'+(has?'연결된 토큰이 있습니다 — 바꾸려면 새로 입력':'github_pat_… 또는 ghp_…')+'"></div>'+
+    '<p class="note">토큰 만들기: GitHub → Settings → Developer settings → Personal access tokens → '+
+    'Fine-grained tokens → Repository access에서 이 저장소만 고르고, Repository permissions의 Contents를 Read and write로.</p>'+
+    '<div class="actions">'+
+    (has?'<button class="btn danger spacer" id="gh_off" type="button">연결 해제</button>':'')+
+    '<button class="btn primary" id="gh_ok" type="button">연결</button>'+
+    '<button class="btn" id="gh_x" type="button">닫기</button></div>';
+  $('modal').hidden = false;
+  $('gh_x').onclick = closeModal;
+  if($('gh_off')) $('gh_off').onclick = ()=>{ ghSetToken(''); closeModal(); setSave('local','이 브라우저에만 저장됨'); };
+  $('gh_ok').onclick = async ()=>{
+    const v = $('gh_t').value.trim();
+    if(v) ghSetToken(v);
+    closeModal();
+    setSave('busy','GitHub 확인 중…');
+    ghBusy = true;
+    const res = await ghPush();
+    ghBusy = false;
+    if(res === 'ok') setSave('ok','GitHub에 저장됨 · 모두에게 공유');
+    else if(res === 'auth') setSave('local','토큰 권한이 없습니다 · 이 브라우저에만 저장됨');
+    else setSave('local','GitHub 저장 실패 · 이 브라우저에만 저장됨');
+  };
+}
+
+async function doSave(){
+  if(onPages){
+    ghBusy = true;
+    const res = await ghPush();
+    ghBusy = false;
+    if(res === 'ok'){ mode='shared'; setSave('ok','GitHub에 저장됨 · 모두에게 공유'); }
+    else if(res === 'notoken'){ mode='local'; setSave('local','이 브라우저에만 저장됨 · 저장하려면 GitHub 연결'); }
+    else if(res === 'auth'){ mode='local'; setSave('local','토큰 권한이 없습니다 · 이 브라우저에만 저장됨'); }
+    else { mode='local'; setSave('local','GitHub 저장 실패 · 이 브라우저에만 저장됨'); }
+    return;
+  }
+  const art = await getArtifact();
+  if(!art){ mode='local'; setSave('local','이 브라우저에만 저장됨'); return; }
+  const src = await getSource();
+  if(!src){ mode='local'; setSave('local','이 브라우저에만 저장됨'); return; }
+  const json = JSON.stringify(EDITS).replace(/</g,'\\u003c');
+  const next = src.replace(RX, function(){ return M1 + json + M2; });
+  try{
+    await art.publish(next);
+    SRC = next; mode='shared'; setSave('ok','모두 저장됨 · 모든 사람에게 공유');
+  }catch(e){
+    mode='local'; setSave('local','이 브라우저에만 저장됨');
+  }
+}
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem(LSKEY);
+    if(!raw) return;
+    const o = JSON.parse(raw);
+    if(o && typeof o==='object' && (o.ts||0) > (EDITS.ts||0)){
+      EDITS = Object.assign({ts:0,events:{},items:{},products:{},newItems:[],todos:[]}, o);
+    }
+  }catch(e){}
+}
+
+/* ── 렌더 ── */
+function renderTiles(){
+  const totalDeals = EVENTS.reduce((a,e)=>a+S[e.id].n,0);
+  $('subline').textContent = '2026년 11월 29일 – 12월 30일 · 행사 ' + EVENTS.length + '건 · 품목 ' +
+    ITEMS.length + '개 · 행사–품목 조합 ' + totalDeals + '건';
+  const sale = EV.sale ? S.sale : {n:0,fixed:0,avg:0};
+  const bestSale = (byEvent.sale||[]).slice().sort((a,b)=>pct(b.deal.rate)-pct(a.deal.rate))[0];
+  const otDays = EVENTS.filter(e=>e.kind==='오특');
+  $('tiles').innerHTML = [
+    ['행사 수', EVENTS.length + '건', EVENTS.map(e=>e.kind).filter((v,i,a)=>a.indexOf(v)===i).join(' · ')],
+    ['등록 품목', ITEMS.length + '개', 'A코드 기준 중복 포함'],
+    ['올영세일 품목', sale.n + '개', '확정 ' + sale.fixed + '건 · 평균 ' + sale.avg + '%'],
+    ['최대 할인율', (bestSale?pct(bestSale.deal.rate):0) + '%', bestSale?bestSale.item.name.slice(0,22):'—'],
+    ['오특 지정일', otDays.length?otDays.map(e=>md(e.start)).join(' · '):'—',
+      '총 ' + otDays.reduce((a,e)=>a+S[e.id].n,0) + '개 품목']
+  ].map(t=>'<div class="tile"><div class="k">'+esc(t[0])+'</div><div class="big">'+esc(t[1])+'</div><div class="n">'+esc(t[2])+'</div></div>').join('');
+}
+
+function renderLegend(){
+  $('legend').innerHTML = EVENTS.map(e=>
+    '<button data-ev="'+esc(e.id)+'"><span class="sw" style="background:var('+e.bg+')"></span>'+
+    esc(e.name)+'</button>').join('');
+}
+
+/* 캘린더 막대에 적히는 한 줄: 행사명과 내용을 하나로 합친다. */
+function barLabel(e){
+  return e.content ? e.name + ' · ' + e.content : e.name;
+}
+
+/* ── 일정(TO-DO) ── */
+const TD_ICON = {done:'✓', todo:'□', tbd:'(미정)'};
+const TD_LABEL = {done:'완료', todo:'예정', tbd:'미정'};
+function todos(){
+  return (EDITS.todos||[]).slice().sort((a,b)=> a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
+}
+/* 캘린더 한 칸에 들어가는 띠: 행사 + 일정을 같은 목록으로 만든다 */
+function calBars(){
+  const out = EVENTS.map(e=>({
+    kind:'ev', id:e.id, start:e.start, end:e.end,
+    label: barLabel(e), title: e.name+' · '+spanText(e)+(e.content?' · '+e.content:''),
+    bg:e.bg, fg:e.c, icon:'', past: e.end < TODAY
+  }));
+  todos().forEach(t=>out.push({
+    kind:'td', id:t.id, start:t.start, end:t.end||t.start,
+    label: t.title, title: t.title+' · '+(t.start===(t.end||t.start)?md(t.start):md(t.start)+'–'+md(t.end))+' · '+TD_LABEL[t.status||'todo'],
+    bg:'--td-bg', fg:'--td-fg', icon: TD_ICON[t.status||'todo'] || '□',
+    past: (t.status==='done') || ((t.end||t.start) < TODAY)
+  }));
+  return out.sort((a,b)=> a.start.localeCompare(b.start) ||
+    (Math.round((D(b.end)-D(b.start)) - (D(a.end)-D(a.start)))) ||
+    a.label.localeCompare(b.label));
+}
+
+/* 주 단위 행으로 그리고, 기간 행사는 요일 칸을 가로질러 하나의 막대로 잇는다. */
+function calWeeks(){
+  const weeks = [], first = D('2026-11-29'), last = D('2027-01-02');
+  for(let d=new Date(first); d<=last; d.setDate(d.getDate()+7)){
+    const days = []; for(let i=0;i<7;i++){ const x=new Date(d); x.setDate(x.getDate()+i); days.push(x); }
+    weeks.push(days);
+  }
+  return weeks;
+}
+
+function renderMonth(){
+  $("calweeks").innerHTML = calWeeks().map(days=>{
+    const ks = days.map(key);
+    const bg = days.map((x,i)=>'<div class="bgc'+(x.getMonth()!==11?' out':'')+'" style="grid-column:'+(i+1)+'"></div>').join('');
+    const dn = days.map((x,i)=>{
+      const k = key(x), c = ['dn'];
+      if(x.getMonth()!==11) c.push('out');
+      if(x.getDay()===0) c.push('sun');
+      if(k===TODAY) c.push('today');
+      const label = (x.getDate()===1) ? (x.getMonth()+1)+'/'+x.getDate() : x.getDate();
+      return '<div class="'+c.join(' ')+'" style="grid-column:'+(i+1)+'"><span class="num">'+label+'</span>'+
+        '<button class="add" data-addday="'+k+'" title="'+k+' 에 일정 추가">+</button></div>';
+    }).join('');
+
+    /* 띠는 날짜 숫자(1행) 바로 아래부터 */
+    let lane = 1;
+    const bars = calBars().map(b=>{
+      const s = ks.findIndex(k=>inRange(k,b));
+      if(s < 0) return '';
+      let n = 0; ks.forEach(k=>{ if(inRange(k,b)) n++; });
+      lane++;
+      const cut = (b.start < ks[0] ? ' cl' : '') + (b.end > ks[6] ? ' cr' : '');
+      const attr = b.kind==='ev' ? 'data-ev="'+esc(b.id)+'"' : 'data-todo="'+esc(b.id)+'"';
+      const tail = b.kind==='ev'
+        ? '<span class="pen" data-edit="'+esc(b.id)+'" role="button" title="이 행사 편집">✎</span>'
+        : '';
+      return '<button class="bar'+cut+(b.kind==='td'?' todo':'')+(b.past?' past':'')+(b.kind==='ev'&&b.id===SEL?' sel':'')+'" '+attr+' '+
+        'style="grid-column:'+(s+1)+' / span '+n+';grid-row:'+lane+';'+
+        'background:var('+b.bg+');color:var('+b.fg+')" title="'+esc(b.title)+'">'+
+        (b.icon?'<span class="ic">'+esc(b.icon)+'</span>':'')+
+        '<span class="nm">'+esc(b.label)+'</span>'+tail+'</button>';
+    }).join('');
+
+    return '<div class="week">'+bg+dn+bars+'</div>';
+  }).join('');
+}
+
+function renderWeeks(){
+  const weeks = [], first = D('2026-11-29'), last = D('2027-01-02');
+  for(let d=new Date(first); d<=last; d.setDate(d.getDate()+7)){
+    const days = []; for(let i=0;i<7;i++){ const x=new Date(d); x.setDate(x.getDate()+i); days.push(x); }
+    weeks.push(days);
+  }
+  $('weeks').innerHTML = weeks.map((days,wi)=>{
+    const ks = days.map(key);
+    const rng = (days[0].getMonth()+1)+'/'+days[0].getDate()+' – '+(days[6].getMonth()+1)+'/'+days[6].getDate();
+    const active = calBars().filter(b=>ks.some(k=>inRange(k,b)));
+    const dayCells = days.map(x=>{
+      const k=key(x), out=x.getMonth()!==11;
+      return '<div class="wkd'+(out?' out':'')+(k===TODAY?' today':'')+'">'+
+        ['일','월','화','수','목','금','토'][x.getDay()]+'<br>'+x.getDate()+'</div>';
+    }).join('');
+    const bars = active.length ? active.map(b=>{
+      const s = ks.findIndex(k=>inRange(k,b));
+      let n=0; ks.forEach(k=>{ if(inRange(k,b)) n++; });
+      const attr = b.kind==='ev' ? 'data-ev="'+esc(b.id)+'"' : 'data-todo="'+esc(b.id)+'"';
+      return '<div class="barrow"><button class="bar'+(b.kind==='td'?' todo':'')+(b.past?' past':'')+(b.kind==='ev'&&b.id===SEL?' sel':'')+'" '+attr+' '+
+        'title="'+esc(b.title)+'" '+
+        'style="grid-column:'+(s+1)+' / span '+n+';color:var('+b.fg+');background:var('+b.bg+')">'+
+        (b.icon?'<span class="ic">'+esc(b.icon)+'</span>':'')+
+        '<span class="nm">'+esc(b.label)+'</span></button></div>';
+    }).join('') : '<div class="wkempty">진행 행사·일정 없음</div>';
+    return '<div class="card"><div class="wkhead"><h3>'+(wi+1)+'주차</h3><span class="rng">'+rng+'</span></div>'+
+      '<div class="wkdays">'+dayCells+'</div><div class="bars">'+bars+'</div></div>';
+  }).join('');
+}
+
+/* ── 우측: 다가오는 일정 + 그 행사 품목 ── */
+function dday(start, end){
+  const s = Math.round((D(start)-D(TODAY))/864e5), e = Math.round((D(end)-D(TODAY))/864e5);
+  if(e < 0)  return {t:'종료', c:'end'};
+  if(s <= 0) return {t:'진행 중 · D-'+e, c:'now'};
+  return {t:'D-'+s, c:''};
+}
+
+function renderSide(){
+  const rows = calBars()
+    .filter(b=>b.end >= TODAY)
+    .sort((a,b)=> a.start.localeCompare(b.start))
+    .slice(0,9);
+
+  const up = rows.length ? rows.map(b=>{
+    const d = dday(b.start, b.end);
+    const span = b.start===b.end ? md(b.start) : md(b.start)+' – '+md(b.end);
+    const attr = b.kind==='ev' ? 'data-ev="'+esc(b.id)+'"' : 'data-todo="'+esc(b.id)+'"';
+    const sub = b.kind==='ev' ? span+' · 품목 '+S[b.id].n+'개' : span+' · 일정';
+    return '<li><button class="t'+(b.past?' done':'')+(b.kind==='ev'&&b.id===SEL?' sel':'')+'" '+attr+'>'+
+      '<span class="sw-s" style="background:var('+b.bg+')"></span>'+esc(b.label)+'</button>'+
+      '<span class="dday '+d.c+'">'+esc(d.t)+'</span>'+
+      '<span class="s">'+esc(sub)+'</span></li>';
+  }).join('') : '<li><span class="emptyline">앞으로 예정된 행사·일정이 없습니다.</span></li>';
+
+  /* 품목: 캘린더에서 고른 행사 — 고른 게 없으면 진행 중이거나 가장 먼저 시작하는 행사 */
+  const auto = (rows.filter(b=>b.kind==='ev')[0]||{}).id;
+  const eid = (SEL && EV[SEL]) ? SEL : auto;
+  let items = '', title = '품목', more = '', sub = '';
+  if(eid){
+    const e = EV[eid];
+    title = e.name + ' 품목';
+    sub = '<div class="sidesub">'+esc(spanText(e))+(e.content?' · '+esc(e.content):'')+'</div>';
+    const list = byEvent[e.id].slice().sort((a,b)=>pct(b.deal.rate)-pct(a.deal.rate));
+    items = list.map(r=>
+      '<div class="sideitem"><span class="nm">'+esc(r.item.name)+'</span>'+
+      '<span class="pr" style="color:var('+e.c+')">'+esc(r.deal.price)+'</span>'+
+      '<span class="sub">'+esc(r.item.normal)+' → '+(pct(r.deal.rate)||0)+'% 할인'+
+      (r.deal.status?' · '+esc(r.deal.status):'')+'</span></div>').join('');
+    if(!list.length) items = '<div class="emptyline">등록된 품목이 없습니다.</div>';
+    more = '<span class="sidecount">'+list.length+'개</span>'+
+      '<button class="btn sm" data-goitems="'+esc(e.id)+'">품목 탭 →</button>';
+  } else {
+    items = '<div class="emptyline">표시할 행사가 없습니다.</div>';
+  }
+
+  const html =
+    '<div class="card"><div class="card-head"><h2>다가오는 일정</h2>'+
+      '<button class="btn ghost" data-addday="'+TODAY+'">+ 추가</button></div>'+
+      '<ul class="list">'+up+'</ul></div>'+
+    '<div class="card"><div class="card-head"><h2>'+esc(title)+'</h2>'+more+'</div>'+sub+
+      '<div class="sidelist">'+items+'</div></div>';
+
+  $('sideMonth').innerHTML = html;
+  $('sideWeek').innerHTML = html;
+}
+
+function renderList(){
+  $('evlist').innerHTML = EVENTS.map(e=>{
+    const st = S[e.id];
+    const top = byEvent[e.id].slice().sort((a,b)=>pct(b.deal.rate)-pct(a.deal.rate)).slice(0,3)
+      .map(r=>r.item.name+' '+pct(r.deal.rate)+'%').join(' · ') || '—';
+    const extra = [e.owner?'담당 '+e.owner:'', e.memo?'비고 '+e.memo:''].filter(Boolean).join(' · ');
+    return '<article class="evcard'+(e.end<TODAY?' past':'')+'" style="border-left:3px solid var('+e.c+')">'+
+      '<div><div class="ttl"><h3>'+esc(e.name)+'</h3>'+
+      '<span class="pill" style="background:var('+e.bg+');color:var('+e.c+')">'+esc(e.kind)+'</span>'+(e.end<TODAY?'<span class="pill tone-idle">종료</span>':'')+
+      (e.base?'':'<span class="newtag">직접 추가</span>')+'</div>'+
+      '<div class="meta">'+esc(spanText(e))+(e.desc?' · '+esc(e.desc):'')+' · 확정 '+st.fixed+'/'+st.n+'건 · 평균 할인 '+st.avg+'% · 최대 '+st.max+'%</div>'+
+      '<div class="body'+(e.content?'':' ph')+'">'+esc(e.content||PH)+'</div>'+
+      (extra?'<div class="meta">'+esc(extra)+'</div>':'')+
+      '<div class="prev">상위 할인: '+esc(top)+'</div></div>'+
+      '<div class="right"><div class="big">'+st.n+'<small>품목</small></div>'+
+      '<button class="btn sm" data-goitems="'+esc(e.id)+'">품목 보기 →</button>'+
+      '<button class="btn sm" data-edit="'+esc(e.id)+'">편집</button></div></article>';
+  }).join('');
+
+  const head = ['행사명','구분','시작일','종료일','행사 내용','담당','비고'].join('\t');
+  const tsv = [head].concat(EVENTS.map(e=>[e.name,e.kind,e.start,e.end,e.content,e.owner,e.memo].join('\t'))).join('\n');
+  $('tsv').textContent = tsv;
+  $('tsv').dataset.tsv = tsv;
+}
+
+function rateCls(v){ return v>=30?'tone-ok':v>=15?'tone-warn':'tone-idle'; }
+
+function renderItems(){
+  const eid = $('fEvent').value, q = $('fQ').value.trim().toLowerCase(), edit = $('fEdit').checked;
+  const thead = document.querySelector('#itemTable thead');
+  const tbody = document.querySelector('#itemTable tbody');
+  $('editSwitch').classList.toggle('on', edit);
+
+  let rows = ITEMS.filter(it=> eid==='all' ? true : !!it.ev[eid]);
+  if(q) rows = rows.filter(it=>(it.name+' '+it.code+' '+it.barcode).toLowerCase().includes(q));
+
+  if(eid==='all'){
+    $('evhead').innerHTML = '';
+    thead.innerHTML = '<tr><th class="pname">상품명</th><th class="code">A코드 / 바코드</th><th class="num">정상매가</th><th>참여 행사</th>'+(edit?'<th></th>':'')+'</tr>';
+    tbody.innerHTML = rows.map(it=>{
+      const ed = !!EDITS.products[it.id];
+      const nameCell = edit
+        ? '<input class="cellin" data-i="'+it.id+'" data-f="name" value="'+esc(it.name)+'">'
+        : esc(it.name) + (it.base?'':'<span class="newtag">추가</span>');
+      const normCell = edit
+        ? '<input class="cellin num" data-i="'+it.id+'" data-f="normal" value="'+esc(it.normal)+'">'
+        : esc(it.normal);
+      const act = edit
+        ? '<td><div class="rowact"><button class="btn sm danger" data-act="'+(it.base?'hide':'del')+'" data-i="'+it.id+'">'+
+          (it.base?'숨김':'삭제')+'</button></div></td>'
+        : '';
+      return '<tr'+(ed?' class="edited"':'')+'><td class="pname">'+nameCell+'</td>'+
+        '<td class="code">'+esc(it.code)+'<br>'+esc(it.barcode)+'</td>'+
+        '<td class="num">'+normCell+'</td>'+
+        '<td><div class="evtags">'+EVENTS.filter(e=>it.ev[e.id]).map(e=>{
+          const d = it.ev[e.id], v = pct(d.rate);
+          return '<button class="evtag" data-goitems="'+esc(e.id)+'" title="'+esc(e.name+' · '+d.price+(v?' · '+v+'% 할인':''))+'" '+
+            'style="color:var('+e.c+');background:var('+e.bg+')">'+
+            '<span class="en">'+esc(e.name)+'</span>'+
+            '<b class="ep">'+esc(d.price)+'</b>'+
+            (v?'<span class="er" style="background:var('+e.c+');color:var('+e.bg+')">'+v+'%</span>':'')+'</button>';
+        }).join('')+'</div></td>'+act+'</tr>';
+    }).join('');
+  } else {
+    const e = EV[eid], st = S[eid];
+    const extra = [e.owner?'담당 '+e.owner:'', e.memo?'비고 '+e.memo:''].filter(Boolean).join(' · ');
+    $('evhead').innerHTML = '<div class="evhead">'+
+      '<strong style="color:var(--ink)">'+esc(e.name)+'</strong>'+
+      '<div class="m">'+esc(spanText(e))+' · 확정 '+st.fixed+'/'+st.n+'건 · 평균 할인 '+st.avg+'%'+(extra?' · '+esc(extra):'')+'</div>'+
+      '<div class="d'+(e.content?'':' ph')+'">'+esc(e.content||PH)+'</div></div>';
+    thead.innerHTML = '<tr><th class="pname">상품명</th><th class="code">A코드 / 바코드</th><th class="num">정상매가</th><th class="num">행사매가</th>'+
+      '<th class="num">할인율</th><th>진행 여부</th><th>비고</th>'+(edit?'<th></th>':'')+'</tr>';
+    tbody.innerHTML = rows.map(it=>{
+      const d = it.ev[eid], v = pct(d.rate), ed = !!EDITS.items[it.id+':'+eid];
+      const a = 'data-i="'+it.id+'" data-e="'+esc(eid)+'"';
+      const cells = edit
+        ? '<td class="num"><input class="cellin num" '+a+' data-f="price" value="'+esc(d.price)+'"></td>'+
+          '<td class="num"><input class="cellin num" '+a+' data-f="rate" value="'+esc(d.rate)+'"></td>'+
+          '<td><select class="cellin" '+a+' data-f="status">'+
+            ['','확정','미정','보류'].map(o=>'<option value="'+o+'"'+(d.status===o?' selected':'')+'>'+(o||'미표기')+'</option>').join('')+
+          '</select></td>'+
+          '<td><input class="cellin" '+a+' data-f="note" value="'+esc(d.note)+'"></td>'+
+          '<td><div class="rowact"><button class="btn sm" '+a+' data-act="remove">행사 제외</button>'+
+            (it.base?'':'<button class="btn sm danger" data-act="del" data-i="'+it.id+'">품목 삭제</button>')+'</div></td>'
+        : '<td class="num" style="font-weight:800;color:var('+e.c+')">'+esc(d.price)+'</td>'+
+          '<td class="num"><span class="pill '+rateCls(v)+'">'+(v?v+'%':'—')+'</span></td>'+
+          '<td>'+(d.status?esc(d.status):'<span class="note">미표기</span>')+'</td>'+
+          '<td class="note">'+(d.note?esc(d.note):'—')+'</td>';
+      return '<tr'+(ed?' class="edited"':'')+'><td class="pname">'+esc(it.name)+
+        (it.base?'':'<span class="newtag">추가</span>')+'</td>'+
+        '<td class="code">'+esc(it.code)+'<br>'+esc(it.barcode)+'</td>'+
+        '<td class="num"><span class="strike">'+esc(it.normal)+'</span></td>'+cells+'</tr>';
+    }).join('');
+  }
+
+  $('itemCount').textContent = rows.length + '개 품목';
+  $('itemEmpty').hidden = rows.length>0;
+  $('btnAddItem').textContent = eid==='all' ? '+ 품목 추가' : '+ 이 행사에 품목 추가';
+
+  /* 제외·숨긴 항목 되돌리기 */
+  const out = [];
+  if(eid!=='all'){
+    Object.keys(EDITS.items).forEach(k=>{
+      if(!EDITS.items[k].removed || k.split(':')[1]!==eid) return;
+      const b = baseOf(k.split(':')[0]);
+      out.push('<button data-restore="'+esc(k)+'">↩ '+esc(b?b.name:k)+'</button>');
+    });
+    if(out.length>1) out.unshift('<button data-restore="*">모두 되돌리기</button>');
+    if(out.length) out.unshift('<span>이 행사에서 제외한 품목</span>');
+  }
+  const hid = Object.keys(EDITS.products).filter(id=>EDITS.products[id].hidden);
+  if(eid==='all' && hid.length){
+    out.push('<span>숨긴 품목 '+hid.length+'개</span>');
+    hid.forEach(id=>{
+      const b = baseOf(id);
+      out.push('<button data-restore="h:'+esc(id)+'">↩ '+esc(b?b.name:id)+'</button>');
+    });
+  }
+  $('restore').innerHTML = out.join('');
+}
+
+function renderFilter(){
+  const cur = $('fEvent').value;
+  $('fEvent').innerHTML = '<option value="all">전체 행사</option>' +
+    EVENTS.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+' ('+S[e.id].n+')</option>').join('');
+  $('fEvent').value = (cur && (cur==='all' || EV[cur])) ? cur : 'all';
+}
+
+function renderAll(){
+  buildEvents(); buildIndex();
+  renderTiles(); renderLegend(); renderMonth(); renderWeeks(); renderList(); renderSide();
+  renderFilter(); renderItems();
+  if(!hasEdits()) setSave('', '편집한 내용 없음');
+  else if(mode==='shared') setSave('ok','모두 저장됨 · 모든 사람에게 공유');
+  else if(mode==='local') setSave('local','이 브라우저에만 저장됨');
+}
+
+/* ── 편집 창 ── */
+function closeModal(){ $('modal').hidden = true; $('mbox').innerHTML = ''; }
+function openEvent(id){
+  const isNew = !id;
+  const e = isNew
+    ? {id:'ev'+Date.now(), name:'', kind:'기타', start:'2026-12-01', end:'2026-12-01', content:'', owner:'', memo:'', ci:0, base:false}
+    : EV[id];
+  if(!e) return;
+  const ci = COLORS.findIndex(c=>c.c===e.c);
+  $('mbox').innerHTML =
+    '<h2>'+(isNew?'행사 추가':'행사 편집')+'</h2>'+
+    '<div class="field"><label for="e_name">행사명</label><input id="e_name" value="'+esc(e.name)+'"></div>'+
+    '<div class="frow">'+
+      '<div class="field"><label for="e_kind">구분</label><select id="e_kind">'+
+        KINDS.map(k=>'<option'+(e.kind===k?' selected':'')+'>'+k+'</option>').join('')+'</select></div>'+
+      '<div class="field"><label for="e_color">색</label><select id="e_color">'+
+        COLORS.map((c,i)=>'<option value="'+i+'"'+((ci<0?(e.ci||0):ci)===i?' selected':'')+'>'+c.label+'</option>').join('')+'</select></div>'+
+    '</div>'+
+    '<div class="frow">'+
+      '<div class="field"><label for="e_start">시작일</label><input id="e_start" type="date" value="'+esc(e.start)+'"></div>'+
+      '<div class="field"><label for="e_end">종료일</label><input id="e_end" type="date" value="'+esc(e.end)+'"></div>'+
+    '</div>'+
+    '<div class="field"><label for="e_content">행사 내용</label><textarea id="e_content" placeholder="캘린더 막대와 목록 카드에 표시됩니다">'+esc(e.content)+'</textarea></div>'+
+    '<div class="frow">'+
+      '<div class="field"><label for="e_owner">담당</label><input id="e_owner" value="'+esc(e.owner)+'"></div>'+
+      '<div class="field"><label for="e_memo">비고</label><input id="e_memo" value="'+esc(e.memo)+'"></div>'+
+    '</div>'+
+    '<div class="actions">'+
+      '<button class="btn primary" id="e_save">저장</button>'+
+      '<button class="btn" id="e_cancel">취소</button>'+
+      (isNew?'':'<button class="btn danger spacer" id="e_del">'+(e.base?'캘린더에서 숨기기':'삭제')+'</button>')+
+    '</div>';
+  $('modal').hidden = false;
+  $('e_name').focus();
+
+  $('e_cancel').onclick = closeModal;
+  $('e_save').onclick = function(){
+    const name = $('e_name').value.trim();
+    if(!name){ $('e_name').focus(); return; }
+    let s = $('e_start').value || e.start, en = $('e_end').value || e.end;
+    if(en < s) en = s;
+    const patch = {
+      name: name, kind: $('e_kind').value, start: s, end: en,
+      content: $('e_content').value.trim(), owner: $('e_owner').value.trim(), memo: $('e_memo').value.trim(),
+      ci: parseInt($('e_color').value,10)
+    };
+    const col = COLORS[patch.ci];
+    patch.c = col.c; patch.bg = col.bg;
+    if(isNew) patch.added = true;
+    else if(!e.base) patch.added = true;
+    EDITS.events[e.id] = Object.assign({}, EDITS.events[e.id], patch);
+    closeModal(); renderAll(); queueSave();
+  };
+  if(!isNew) $('e_del').onclick = function(){
+    if(e.base) EDITS.events[e.id] = Object.assign({}, EDITS.events[e.id], {hidden:true});
+    else delete EDITS.events[e.id];
+    closeModal(); renderAll(); queueSave();
+  };
+}
+$('modal').addEventListener('click', ev=>{ if(ev.target.id==='modal') closeModal(); });
+document.addEventListener('keydown', ev=>{ if(ev.key==='Escape' && !$('modal').hidden) closeModal(); });
+
+/* ── 일정 편집 창 ── */
+function openTodo(id, date){
+  const list = EDITS.todos || (EDITS.todos = []);
+  const isNew = !id;
+  const t = isNew
+    ? {id:'t'+Date.now(), start:date||TODAY, end:date||TODAY, title:'', status:'todo', note:''}
+    : list.filter(x=>x.id===id)[0];
+  if(!t) return;
+  $('mbox').innerHTML =
+    '<h2>'+(isNew?'일정 추가':'일정 편집')+'</h2>'+
+    '<div class="field"><label for="t_title">일정</label>'+
+      '<input id="t_title" value="'+esc(t.title)+'" placeholder="예) 화이트 콜라겐 패키지 1차 디자인"></div>'+
+    '<div class="frow">'+
+      '<div class="field"><label for="t_start">시작일</label><input id="t_start" type="date" value="'+esc(t.start)+'"></div>'+
+      '<div class="field"><label for="t_end">종료일</label><input id="t_end" type="date" value="'+esc(t.end||t.start)+'"></div>'+
+    '</div>'+
+    '<div class="field"><label for="t_status">상태</label><select id="t_status">'+
+      ['todo','done','tbd'].map(s=>'<option value="'+s+'"'+((t.status||'todo')===s?' selected':'')+'>'+
+        TD_ICON[s]+' '+TD_LABEL[s]+'</option>').join('')+'</select></div>'+
+    '<div class="field"><label for="t_note">메모</label><input id="t_note" value="'+esc(t.note||'')+'"></div>'+
+    '<div class="actions"><button class="btn primary" id="t_save">저장</button>'+
+      '<button class="btn" id="t_cancel">취소</button>'+
+      (isNew?'':'<button class="btn danger spacer" id="t_del">삭제</button>')+'</div>';
+  $('modal').hidden = false;
+  $('t_title').focus();
+
+  $('t_cancel').onclick = closeModal;
+  $('t_save').onclick = function(){
+    const title = $('t_title').value.trim();
+    if(!title){ $('t_title').focus(); return; }
+    let s = $('t_start').value || t.start, e = $('t_end').value || s;
+    if(e < s) e = s;
+    const next = {id:t.id, start:s, end:e, title:title, status:$('t_status').value, note:$('t_note').value.trim()};
+    const i = list.findIndex(x=>x.id===t.id);
+    if(i >= 0) list[i] = next; else list.push(next);
+    closeModal(); renderAll(); queueSave();
+  };
+  if(!isNew) $('t_del').onclick = function(){
+    EDITS.todos = list.filter(x=>x.id!==t.id);
+    closeModal(); renderAll(); queueSave();
+  };
+}
+$('btnAddTodo').onclick = ()=>openTodo(null, TODAY);
+
+/* ── 품목 셀 편집 ── */
+document.querySelector('#itemTable').addEventListener('change', ev=>{
+  const el = ev.target.closest('[data-f]');
+  if(!el) return;
+  const f = el.dataset.f, iid = el.dataset.i, eid = el.dataset.e;
+  if(!eid){
+    const b = baseOf(iid);
+    if(!b) return;
+    const base = f==='name' ? b.name : b.normal, val = el.value.trim();
+    const p = EDITS.products[iid] || {};
+    if(val === base) delete p[f]; else p[f] = val;
+    if(Object.keys(p).length) EDITS.products[iid] = p; else delete EDITS.products[iid];
+  } else {
+    const k = iid+':'+eid, p = EDITS.items[k] || {};
+    p[f] = el.value.trim();
+    EDITS.items[k] = p;
+  }
+  renderAll(); queueSave();
+});
+document.querySelector('#itemTable').addEventListener('click', ev=>{
+  const b = ev.target.closest('[data-act]');
+  if(!b) return;
+  const act = b.dataset.act, iid = b.dataset.i, eid = b.dataset.e;
+  if(act==='remove'){
+    EDITS.items[iid+':'+eid] = Object.assign({}, EDITS.items[iid+':'+eid], {removed:true});
+  } else if(act==='hide'){
+    EDITS.products[iid] = Object.assign({}, EDITS.products[iid], {hidden:true});
+  } else if(act==='del'){
+    EDITS.newItems = (EDITS.newItems||[]).filter(x=>String(x.id)!==String(iid));
+    delete EDITS.products[iid];
+    Object.keys(EDITS.items).forEach(k=>{ if(k.split(':')[0]===String(iid)) delete EDITS.items[k]; });
+  }
+  renderAll(); queueSave();
+});
+$('restore').addEventListener('click', ev=>{
+  const b = ev.target.closest('[data-restore]');
+  if(!b) return;
+  const k = b.dataset.restore;
+  const unremove = x=>{
+    const p = EDITS.items[x];
+    if(!p) return;
+    delete p.removed;
+    if(!Object.keys(p).length) delete EDITS.items[x];
+  };
+  if(k==='*'){
+    const eid = $('fEvent').value;
+    Object.keys(EDITS.items).forEach(x=>{
+      if(EDITS.items[x].removed && x.split(':')[1]===eid) unremove(x);
+    });
+  } else if(k.indexOf('h:')===0){
+    const id = k.slice(2), p = EDITS.products[id] || {};
+    delete p.hidden;
+    if(Object.keys(p).length) EDITS.products[id] = p; else delete EDITS.products[id];
+  } else unremove(k);
+  renderAll(); queueSave();
+});
+
+/* ── 품목 추가 창 ── */
+function openItem(){
+  const eid = $('fEvent').value, e = EV[eid] || null;
+  const used = {};
+  if(e) ITEMS.forEach(it=>{ if(it.ev[eid]) used[it.id]=1; });
+  const pool = ITEMS.filter(it=>!used[it.id]);
+  $('mbox').innerHTML =
+    '<h2>'+(e ? esc(e.name)+'에 품목 추가' : '품목 추가')+'</h2>'+
+    (e ? '<div class="field"><label for="i_pick">품목</label><select id="i_pick">'+
+        '<option value="">— 새 품목 만들기 —</option>'+
+        pool.map(it=>'<option value="'+it.id+'">'+esc(it.name)+'</option>').join('')+
+      '</select></div>' : '')+
+    '<div id="i_new">'+
+      '<div class="field"><label for="i_name">상품명</label><input id="i_name" placeholder="예) 비비랩 저분자콜라겐S 30포"></div>'+
+      '<div class="frow">'+
+        '<div class="field"><label for="i_code">A코드</label><input id="i_code" placeholder="A000000000000"></div>'+
+        '<div class="field"><label for="i_bar">판매바코드</label><input id="i_bar" placeholder="8809…"></div>'+
+      '</div>'+
+      '<div class="field"><label for="i_normal">정상매가</label><input id="i_normal" placeholder="19,800"></div>'+
+    '</div>'+
+    (e ? '<div class="frow">'+
+        '<div class="field"><label for="i_price">행사매가</label><input id="i_price" placeholder="16,900"></div>'+
+        '<div class="field"><label for="i_rate">할인율</label><input id="i_rate" placeholder="자동 계산"></div>'+
+      '</div>'+
+      '<div class="frow">'+
+        '<div class="field"><label for="i_status">진행 여부</label><select id="i_status">'+
+          ['','확정','미정','보류'].map(o=>'<option value="'+o+'">'+(o||'미표기')+'</option>').join('')+'</select></div>'+
+        '<div class="field"><label for="i_note">비고</label><input id="i_note"></div>'+
+      '</div>' : '')+
+    '<div class="actions"><button class="btn primary" id="i_save">추가</button><button class="btn" id="i_cancel">취소</button></div>';
+  $('modal').hidden = false;
+
+  const pick = $('i_pick'), box = $('i_new');
+  function sync(){ box.hidden = !!(pick && pick.value); }
+  if(pick) pick.addEventListener('change', sync);
+  sync();
+  (pick || $('i_name')).focus();
+
+  if(e){
+    const calc = ()=>{
+      const normal = pick && pick.value
+        ? pct((ITEMS.filter(x=>String(x.id)===pick.value)[0]||{}).normal)
+        : pct($('i_normal').value);
+      const p = pct($('i_price').value);
+      if(normal>0 && p>0 && !$('i_rate').dataset.touched)
+        $('i_rate').value = Math.round((1 - p/normal) * 100) + '%';
+    };
+    $('i_price').addEventListener('input', calc);
+    $('i_rate').addEventListener('input', function(){ this.dataset.touched='1'; });
+  }
+
+  $('i_cancel').onclick = closeModal;
+  $('i_save').onclick = function(){
+    let id;
+    if(pick && pick.value){
+      id = pick.value;
+    } else {
+      const name = $('i_name').value.trim();
+      if(!name){ $('i_name').focus(); return; }
+      id = 'n' + Date.now();
+      EDITS.newItems = EDITS.newItems || [];
+      EDITS.newItems.push({
+        id: id, name: name,
+        code: $('i_code').value.trim() || '직접 추가',
+        barcode: $('i_bar').value.trim() || '—',
+        normal: $('i_normal').value.trim()
+      });
+    }
+    if(e){
+      EDITS.items[id+':'+eid] = {
+        price: $('i_price').value.trim(), rate: $('i_rate').value.trim(),
+        status: $('i_status').value, note: $('i_note').value.trim()
+      };
+    }
+    closeModal(); renderAll();
+    $('fQ').value = ''; renderItems();
+    queueSave();
+  };
+}
+$('btnAddItem').onclick = openItem;
+
+/* ── 상단 버튼 ── */
+$('btnAddEv').onclick = ()=>openEvent(null);
+$('btnExport').onclick = function(){
+  const btn = this, txt = JSON.stringify(EDITS, null, 2);
+  navigator.clipboard.writeText(txt)
+    .then(()=>{ btn.textContent='복사했습니다'; setTimeout(()=>btn.textContent='편집 내용 복사',1800); })
+    .catch(()=>{ btn.textContent='복사가 막혔습니다'; setTimeout(()=>btn.textContent='편집 내용 복사',2200); });
+};
+$('btnReset').onclick = function(){
+  const btn = this;
+  if(btn.dataset.armed !== '1'){
+    btn.dataset.armed = '1'; btn.textContent = '한 번 더 누르면 지워집니다';
+    setTimeout(()=>{ btn.dataset.armed=''; btn.textContent='편집 되돌리기'; }, 4000);
+    return;
+  }
+  btn.dataset.armed=''; btn.textContent='편집 되돌리기';
+  EDITS = {ts:0, events:{}, items:{}, products:{}, newItems:[], todos:[]};
+  try{ localStorage.removeItem(LSKEY); }catch(e){}
+  renderAll(); queueSave();
+};
+$('copytsv').addEventListener('click', function(){
+  const btn = this;
+  navigator.clipboard.writeText($('tsv').dataset.tsv||'')
+    .then(()=>{ btn.textContent='복사했습니다'; setTimeout(()=>btn.textContent='표 복사',1800); })
+    .catch(()=>{ btn.textContent='복사가 막혔습니다 — 위 표를 직접 선택해 주세요'; setTimeout(()=>btn.textContent='표 복사',3000); });
+});
+$('fEvent').addEventListener('change', renderItems);
+$('fQ').addEventListener('input', renderItems);
+$('fEdit').addEventListener('change', renderItems);
+
+/* ── 첫 렌더 ── */
+loadLocal();
+renderAll();
+
+const MPLAN = {
+  comment: '- 12월 올영세일: 연말 웰니스 위크 (11/29~12/5)\n'
+         + '- 12월 광고 소재는 올영세일 집중을 위해 다소재로 진행. 「제작시트」 비고란에 메인 제품 위주로 기간별 요청사항을 기재.\n'
+         + '- [국내] 듀얼샷·저분자: 사전 / 본세일 / 마감임박 캠페인으로 분류\n'
+         + '- [글로벌] 사전 / 본세일로 캠페인 분류\n'
+         + '- 바이럴: 금번 올영픽 없음. 대만 인플루언서 섭외 가능 여부 확인 중.',
+  channels: [
+    { group:'퍼포먼스', name:'메타 국내', amount:30000000, c:'--e2-fg', bg:'--e2-bg',
+      ops:'1. 사전 캠페인 (11/24~11/28) — 200만원\n2. 본세일 캠페인 · 올영세일 (11/29~12/5) — 2,000~2,300만원\n3. 상시 캠페인 (12/6~12/31) — 500~800만원\n* 상시 금액 추가 부여 시 3,000만원 전부 올영세일 기간 소진 (TBD)',
+      ref:'[예산 비중 우선순위 · 사전+본캠페인]\n1순위 저분자콜라겐S 더블기획 (상시 효율 최고)\n2순위 올리브 레몬/토마토 듀얼샷 10+1 기획팩 2종\n3순위 기타 품목 (집행 이력 있는 품목 및 신규 테스트)\n\n[상시 캠페인] 올영세일 기간 고효율 품목 위주',
+      prods:['비비랩 올리브레몬 듀얼샷 10+1포 기획팩','비비랩 올리브토마토 듀얼샷 10+1포 기획팩','저분자 콜라겐S 더블기획','퓨어 유기농 레몬즙 100%','화이트 콜라겐 18+2포','석류 콜라겐S / 콜라겐 탱글 업','시카 콜라겐 밸런스 샷 / 히알루론산 워터 샷','비피더스 100억 밸런스 유산균'] },
+    { group:'퍼포먼스', name:'버즈빌', amount:3000000, c:'--e3-fg', bg:'--e3-bg',
+      ops:'본세일 캠페인 · 올영세일 (11/29~12/5) — 300만원\n└ 저분자콜라겐S 더블기획 → 올리브 듀얼샷 2종(레몬/토마토) → 레몬즙',
+      ref:'올영세일 기간에만 집중, 상시 미집행\n* 저분자콜라겐S 더블기획은 12/4 오특을 감안해 가장 높은 비중 배분',
+      prods:['올리브 듀얼샷 2종','저분자 콜라겐S 더블기획','유기농 레몬즙'] },
+    { group:'퍼포먼스', name:'메타 글로벌', amount:12000000, c:'--e1-fg', bg:'--e1-bg',
+      ops:'1. 사전 캠페인 (11/24~11/28) — 200만원\n2. 본세일 캠페인 · 올영세일 (11/29~12/5) — 1,000만원',
+      ref:'올영세일 기간에만 집중, 상시 미집행\n* 글로벌 협력광고 코펀딩 캠페인 예산 600만원 포함',
+      prods:['석류콜라겐S','저분자콜라겐S (일본)','올리브레몬 듀얼샷 (홍콩·대만)'] },
+    { group:'바이럴', name:'국내 바이럴', amount:36000000, c:'--e4-fg', bg:'--e4-bg',
+      ops:'릴스 체험단 2,400만원 · 블로그 1,100만원 · 카페(후기성) 100만원\n업로드: 11월 말~12월 초, 올영세일 전 또는 기간 중',
+      ref:'기존 제품은 그대로 적당히 진행, 신제품(시카·히알·비피더스)은 비용 높여 진행\n트렌드 쇼퍼(소유) 소재 활용, PA코드/편집본 활용 가능 리스트업 확인',
+      prods:['비비랩 유기농 올리브레몬 듀얼샷 10+1포','비비랩 저분자 콜라겐S 더블기획','비비랩 화이트 콜라겐 18+2포','비비랩 석류콜라겐S + 콜라겐 탱글 업','비비랩 시카 밸런스 샷 + 히알루론산 샷','비비랩 비피더스 100억 밸런스 유산균'] },
+    { group:'바이럴', name:'해외 바이럴 · 샤오홍슈', amount:12000000, c:'--e5-fg', bg:'--e5-bg',
+      ops:'브랜딩 비용',
+      ref:'대만 인플루언서 IG 계정 전달 시 섭외 가능 여부 확인 요청 (별도 비용으로 진행)',
+      prods:['석류콜라겐','화이트콜라겐','선쉴드'] },
+    { group:'기타', name:'검색 광고', amount:0, c:'--idle', bg:'--idle-bg',
+      ops:'올영세일 기간 진행 요청 (7일)', ref:'금액 미기재',
+      prods:['저분자콜라겐S','올리브 레몬 밸런스샷'] },
+    { group:'기타', name:'리뷰체험단 · 스토어링크', amount:0, c:'--idle', bg:'--idle-bg',
+      ops:'진행 여부 추후 확인', ref:'체험단 관리 시트 미작성', prods:[] }
+  ],
+  focus: [
+    {name:'비비랩 유기농 올리브레몬 듀얼샷 10+1포', tag:'연말 웰니스 위크', url:'A000000233416', memo:'소재 대량 제작 (10개씩)'},
+    {name:'비비랩 유기농 올리브토마토 듀얼샷 20g x 10+1포', tag:'연말 웰니스 위크', url:'A000000233416', memo:''},
+    {name:'비비랩 저분자콜라겐S 30포 더블용량 기획(60일분)', tag:'연말 웰니스 위크', url:'A000000208888', memo:''},
+    {name:'비비랩 퓨어 유기농 레몬즙 100% 10포', tag:'연말 웰니스 위크', url:'A000000221954', memo:''},
+    {name:'화이트 콜라겐 18+2포', tag:'올영세일', url:'A000000248072', memo:'내년 주력'},
+    {name:'석류 콜라겐S / 콜라겐 탱글 업', tag:'올영세일', url:'A000000226019', memo:''},
+    {name:'시카 콜라겐 밸런스 샷', tag:'올영세일', url:'A000001002359', memo:'신제품', nw:true},
+    {name:'히알루론산 워터 샷', tag:'올영세일', url:'A000001002360', memo:'신제품', nw:true},
+    {name:'비비랩 비피더스 100억 밸런스 유산균', tag:'올영세일', url:'A000000261100', memo:'신규', nw:true}
+  ],
+  viral: [
+    {type:'릴스 체험단', prod:'비비랩 유기농 올리브레몬 듀얼샷 10+1포', cost:4000000, qty:'2~3', unit:'크리에이터별 상이', paid:3900000, usp:'10초 웰니스 루틴 / 연말 웰니스 위크 선정, 14% 최대 할인 (19,800 → 16,900원)'},
+    {type:'릴스 체험단', prod:'비비랩 저분자 콜라겐S 더블기획', cost:4000000, qty:'2~3', unit:'크리에이터별 상이', paid:3700000, usp:'핑크통 콜라겐, 생기 루틴 / 올영세일 40% (2만원 초반대)'},
+    {type:'릴스 체험단', prod:'비비랩 화이트 콜라겐 18+2포', cost:4000000, qty:'2~3', unit:'크리에이터별 상이', paid:2900000, usp:'유리알 광채 콜라겐, 콜라겐 더블업, 2포 추가 증정 / 올영세일 40% (1만원 초반대)'},
+    {type:'릴스 체험단', prod:'비비랩 석류콜라겐S + 콜라겐 탱글 업', cost:4000000, qty:'2~3', unit:'크리에이터별 상이', paid:4000000, usp:'석류 한 개가 통째로 / 탱글업 콜라겐 최대 함량 · 맛 위주 소구'},
+    {type:'릴스 체험단', prod:'비비랩 시카 밸런스 샷 + 히알루론산 샷', cost:4000000, qty:'2~3', unit:'크리에이터별 상이', paid:3500000, usp:'마시는 시카 뷰티샷(망고맛) / 마시는 뷰티 앰플(복숭아맛) · 올영세일 25%'},
+    {type:'릴스 체험단', prod:'비비랩 비피더스 100억 밸런스 유산균', cost:4000000, qty:'2~3', unit:'크리에이터별 상이', paid:3700000, usp:'100억 CFU, 세계 최초 비피더스균 4종 배합'},
+    {type:'블로그', prod:'비비랩 유기농 올리브레몬 듀얼샷 10+1포', cost:1500000, qty:'6', unit:'250,000', paid:1500000, usp:'11/29~12/1 업로드, 올영세일 언급 필수'},
+    {type:'블로그', prod:'비비랩 저분자 콜라겐S 더블기획', cost:1500000, qty:'6', unit:'250,000', paid:1500000, usp:''},
+    {type:'블로그', prod:'비비랩 화이트 콜라겐 18+2포', cost:1500000, qty:'6', unit:'250,000', paid:1500000, usp:''},
+    {type:'블로그', prod:'비비랩 석류콜라겐S + 콜라겐 탱글 업', cost:1500000, qty:'6', unit:'250,000', paid:1500000, usp:''},
+    {type:'블로그', prod:'비비랩 시카 밸런스 샷 + 히알루론산 샷', cost:2500000, qty:'10', unit:'250,000', paid:2500000, usp:''},
+    {type:'블로그', prod:'비비랩 비피더스 100억 밸런스 유산균', cost:2500000, qty:'10', unit:'250,000', paid:2500000, usp:''},
+    {type:'카페 (후기성)', prod:'비비랩 시카 밸런스 샷 + 히알루론산 샷', cost:500000, qty:'5', unit:'100,000', paid:0, usp:'11/29~12/1 업로드, 올영세일 언급 필수'},
+    {type:'카페 (후기성)', prod:'비비랩 비피더스 100억 밸런스 유산균', cost:500000, qty:'5', unit:'100,000', paid:0, usp:''}
+  ],
+  influencers: [
+    {prod:'비비랩 유기농 올리브레몬 듀얼샷 10+1포', who:'아야킴', url:'https://www.instagram.com/ayaageem/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1800000, memo:'1개월 무료 포함 / 틱톡 추가 업로드 무료'},
+    {prod:'비비랩 유기농 올리브레몬 듀얼샷 10+1포', who:'황유경', url:'https://www.instagram.com/yukyeonghada/reels/', up:'11/30', use:'[1개월] 메타PA + 영상제공(편집권)', paid:2100000, memo:'1개월 30만원 별도가 포함'},
+    {prod:'비비랩 저분자 콜라겐S 더블기획', who:'이브노', url:'https://www.instagram.com/eve_noh_/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:2200000, memo:'온라인광고 단가 10% 포함가'},
+    {prod:'비비랩 저분자 콜라겐S 더블기획', who:'한다현', url:'https://www.instagram.com/0deuw/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1500000, memo:'온라인광고 단가 10% 포함가'},
+    {prod:'비비랩 화이트 콜라겐 18+2포', who:'류씨뷰티', url:'https://www.instagram.com/ryu_c.ne/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1000000, memo:'PA 30만원 / 영상편집 35만원 / 거마비 5만원 포함'},
+    {prod:'비비랩 화이트 콜라겐 18+2포', who:'민꽁이', url:'https://www.instagram.com/___minkkong/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:800000, memo:'1개월 무료 / N클립 미러링 무료 포함'},
+    {prod:'비비랩 화이트 콜라겐 18+2포', who:'로에제이', url:'https://www.instagram.com/loej.loej_/reels/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1100000, memo:'1개월 10만원 별도가 / N클립 미러링 무료 포함'},
+    {prod:'비비랩 시카 밸런스 샷 + 히알루론산 샷', who:'제리', url:'https://www.instagram.com/pass_jjerry', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1000000, memo:'1개월 30만원 별도가 포함'},
+    {prod:'비비랩 시카 밸런스 샷 + 히알루론산 샷', who:'이예주', url:'https://www.instagram.com/yvvlx', up:'11/24~26', use:'[3개월] 메타PA + 영상제공(편집권)', paid:2500000, memo:'3개월 30만원 별도가 포함'},
+    {prod:'비비랩 석류콜라겐S + 콜라겐 탱글 업', who:'우연이', url:'https://www.instagram.com/sserendibliss/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1000000, memo:'1개월 무료 포함'},
+    {prod:'비비랩 석류콜라겐S + 콜라겐 탱글 업', who:'유정', url:'https://www.instagram.com/mema.muse/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1000000, memo:'1개월 무료 포함'},
+    {prod:'비비랩 석류콜라겐S + 콜라겐 탱글 업', who:'지니찌', url:'https://www.instagram.com/ggg_gggenie/reels/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1000000, memo:'1개월 무료 / N클립 미러링 무료 포함'},
+    {prod:'비비랩 석류콜라겐S + 콜라겐 탱글 업', who:'수란', url:'https://www.instagram.com/___sooran', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1000000, memo:'1개월 무료 / N클립 미러링 무료 포함'},
+    {prod:'비비랩 비피더스 100억 밸런스 유산균', who:'미우', url:'https://www.instagram.com/miu_bt_/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1000000, memo:'1개월 무료 / N클립 미러링 무료 포함'},
+    {prod:'비비랩 비피더스 100억 밸런스 유산균', who:'향솔부부', url:'https://www.instagram.com/hs__bubu/', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1500000, memo:'온라인광고 단가 10% 포함가'},
+    {prod:'비비랩 비피더스 100억 밸런스 유산균', who:'미소', url:'https://www.instagram.com/miso_kwon', up:'11/24~26', use:'[1개월] 메타PA + 영상제공(편집권)', paid:1200000, memo:'1개월 10만원 별도가 / N클립 미러링 무료 포함'}
+  ]
+};
+
+/* ── 마케팅 플랜 렌더 ── */
+(function(){
+  const won = n => n.toLocaleString('ko-KR');
+  const man = n => Math.round(n/10000).toLocaleString('ko-KR') + '만';
+  const perf  = MPLAN.channels.filter(c=>c.group==='퍼포먼스').reduce((a,c)=>a+c.amount,0);
+  const viral = MPLAN.channels.filter(c=>c.group==='바이럴').reduce((a,c)=>a+c.amount,0);
+  const total = perf + viral;
+
+  document.getElementById('mTiles').innerHTML = [
+    ['올리브영 12월 총합', man(total)+'원', 'VAT 별도 · ' + won(total) + '원'],
+    ['퍼포먼스 마케팅', man(perf)+'원', Math.round(perf/total*100) + '% · 메타 국내·글로벌, 버즈빌'],
+    ['바이럴 마케팅', man(viral)+'원', Math.round(viral/total*100) + '% · 국내 36,000,000 · 해외 12,000,000'],
+    ['주력 상품', MPLAN.focus.length + '종', '신제품 3종 포함'],
+    ['인플루언서', MPLAN.influencers.length + '명', '실결제금 예상 ' + man(MPLAN.influencers.reduce((a,i)=>a+i.paid,0)) + '원']
+  ].map(([k,v,n])=>'<div class="tile"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="n">'+esc(n)+'</div></div>').join('');
+
+  const segs = MPLAN.channels.filter(c=>c.amount>0);
+  document.getElementById('bbar').innerHTML = segs.map(c=>
+    '<span style="flex:'+c.amount+';background:var('+c.bg+');color:var('+c.c+')" title="'+esc(c.name+' '+won(c.amount)+'원')+'">'+(c.amount/total>0.12?esc(c.name):'')+'</span>').join('');
+  document.getElementById('blegend').innerHTML = segs.map(c=>
+    '<span style="color:var('+c.c+')"><span class="dot" style="display:inline-block;margin-right:5px"></span>'+
+    '<span style="color:var(--ink-2)">'+esc(c.name)+' <b>'+won(c.amount)+'원</b></span></span>').join('');
+
+  document.getElementById('channels').innerHTML = MPLAN.channels.map(c=>
+    '<article class="ch" style="border-left:3px solid var('+c.c+')"><h4><span>'+esc(c.name)+'</span>'+
+    '<em style="color:var('+c.c+')">'+(c.amount?won(c.amount)+'원':'미정')+'</em></h4>'+
+    (c.prods.length?'<div class="prods">'+c.prods.map(p=>'<button class="pchip" data-q="'+esc(p)+'">'+esc(p)+'</button>').join('')+'</div>':'')+
+    '<div class="ops">'+esc(c.ops)+'</div>'+
+    (c.ref?'<div class="ref">'+esc(c.ref)+'</div>':'')+'</article>').join('');
+
+  document.getElementById('focus').innerHTML = MPLAN.focus.map(f=>
+    '<div class="fitem"><div class="nm">'+esc(f.name)+'</div>'+
+    '<div class="tgs"><span class="tg'+(f.nw?' nw':'')+'">'+esc(f.tag)+'</span>'+
+    (f.memo?'<span class="tg nw">'+esc(f.memo)+'</span>':'')+'</div>'+
+    '<a class="lk" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo='+esc(f.url)+'" target="_blank" rel="noopener">올리브영 상품 페이지 ↗</a></div>').join('');
+
+  document.getElementById('viralTable').innerHTML =
+    '<thead><tr><th>구분</th><th>제품</th><th class="num">광고비</th><th class="num">수량</th><th class="num">단가</th><th class="num">실결제금</th><th>소구 포인트 · 일정</th></tr></thead><tbody>' +
+    MPLAN.viral.map(v=>'<tr><td style="white-space:nowrap;font-weight:700">'+esc(v.type)+'</td>'+
+      '<td class="pname">'+esc(v.prod)+'</td>'+
+      '<td class="num">'+won(v.cost)+'</td><td class="num">'+esc(v.qty)+'</td>'+
+      '<td class="num note">'+esc(v.unit)+'</td>'+
+      '<td class="num">'+(v.paid?won(v.paid):'—')+'</td>'+
+      '<td class="wrap note">'+(v.usp?esc(v.usp):'—')+'</td></tr>').join('') +
+    '<tr style="font-weight:800"><td colspan="2">국내 바이럴 합계</td>'+
+      '<td class="num">'+won(MPLAN.viral.reduce((a,v)=>a+v.cost,0))+'</td><td colspan="2"></td>'+
+      '<td class="num">'+won(MPLAN.viral.reduce((a,v)=>a+v.paid,0))+'</td><td></td></tr></tbody>';
+
+  document.getElementById('infLead').textContent =
+    MPLAN.influencers.length + '명 · 실결제금 예상 합계 ' + won(MPLAN.influencers.reduce((a,i)=>a+i.paid,0)) +
+    '원 (2차활용 비용 일부만 포함)';
+  document.getElementById('infTable').innerHTML =
+    '<thead><tr><th>제품</th><th>크리에이터</th><th>업로드</th><th>2차 활용</th><th class="num">실결제금</th><th>특이사항</th></tr></thead><tbody>' +
+    MPLAN.influencers.map(i=>'<tr><td class="pname">'+esc(i.prod)+'</td>'+
+      '<td style="white-space:nowrap"><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.who)+' ↗</a></td>'+
+      '<td class="num">'+esc(i.up)+'</td><td class="note" style="white-space:nowrap">'+esc(i.use)+'</td>'+
+      '<td class="num">'+won(i.paid)+'</td><td class="wrap note">'+esc(i.memo)+'</td></tr>').join('') + '</tbody>';
+
+  document.getElementById('mcomment').textContent = MPLAN.comment;
+})();
+
+
+/* ── 탭 전환 ── */
+const VIEWS = ['month','week','list','items','mplan'];
+function show(v, push){
+  if(VIEWS.indexOf(v)<0) v='month';
+  VIEWS.forEach(x=>{
+    $('p-'+x).classList.toggle('on', x===v);
+    $('tab-'+x).setAttribute('aria-selected', x===v);
+  });
+  if(push && location.hash.slice(1)!==v) location.hash = v;
+}
+document.querySelectorAll('nav.tabs button').forEach(b=>
+  b.addEventListener('click',()=>show(b.dataset.v,true)));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+show(location.hash.slice(1)||'month',false);
+
+/* ── 클릭 연동 ── */
+document.addEventListener('click',ev=>{
+  const edit = ev.target.closest('[data-edit]');
+  if(edit){ ev.stopPropagation(); openEvent(edit.dataset.edit); return; }
+
+  const add = ev.target.closest('[data-addday]');
+  if(add){ ev.stopPropagation(); openTodo(null, add.dataset.addday); return; }
+
+  const td = ev.target.closest('[data-todo]');
+  if(td){ openTodo(td.dataset.todo); return; }
+
+  const q = ev.target.closest('[data-q]');
+  if(q){
+    const words = q.dataset.q.split(/[\/+]/)[0].replace(/비비랩|기획팩|기획|\(.*?\)/g,'').trim();
+    $('fEvent').value='all'; $('fQ').value=words; renderItems();
+    show('items',true); $('p-items').scrollIntoView({block:'start',behavior:'smooth'});
+    return;
+  }
+  const gi = ev.target.closest('[data-goitems]');
+  if(gi){
+    $('fEvent').value = gi.dataset.goitems; $('fQ').value='';
+    renderItems(); show('items',true);
+    $('p-items').scrollIntoView({block:'start',behavior:'smooth'});
+    return;
+  }
+
+  /* 캘린더·범례의 행사 클릭 → 탭 이동 없이 우측 품목 리스트에 반영 */
+  const t = ev.target.closest('[data-ev]');
+  if(!t) return;
+  SEL = (SEL === t.dataset.ev) ? null : t.dataset.ev;
+  renderMonth(); renderWeeks(); renderSide();
+});
+
+/* 저장 수단 준비 — GitHub Pages면 저장소 동기화, 아니면 아티팩트 */
+if(onPages){ $('btnGh').onclick = openGh; ghBoot(); }
+else getArtifact();
+</script>
+</body>
+</html>
