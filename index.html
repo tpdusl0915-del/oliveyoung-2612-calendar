@@ -633,8 +633,21 @@ function b64(s){
   return btoa(x);
 }
 function ghApi(){ return 'https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/'+GH.path; }
-function ghRawUrl(){
-  return 'https://raw.githubusercontent.com/'+GH.owner+'/'+GH.repo+'/'+GH.branch+'/'+GH.path+'?t='+Date.now();
+/* 최신 edits.json 읽기 — 토큰이 있으면 API(즉시 반영), 없으면 같은 주소의 파일(배포 후 반영) */
+async function ghFetchEdits(){
+  const tk = ghToken();
+  if(tk){
+    try{
+      const r = await fetch(ghApi()+'?ref='+GH.branch+'&t='+Date.now(),
+        {cache:'no-store', headers:{'Authorization':'Bearer '+tk, 'Accept':'application/vnd.github.raw'}});
+      if(r.ok) return await r.json();
+    }catch(e){}
+  }
+  try{
+    const r = await fetch(GH.path+'?t='+Date.now(), {cache:'no-store'});
+    if(r.ok) return await r.json();
+  }catch(e){}
+  return null;
 }
 function normEdits(o){
   return Object.assign({ts:0,events:{},items:{},products:{},newItems:[],todos:[]}, o||{});
@@ -643,9 +656,7 @@ function normEdits(o){
 async function ghPull(){
   if(ghBusy) return false;
   try{
-    const r = await fetch(ghRawUrl(), {cache:'no-store'});
-    if(!r.ok) return false;
-    const o = await r.json();
+    const o = await ghFetchEdits();
     if(!o || typeof o !== 'object') return false;
     if((o.ts||0) <= (EDITS.ts||0)) return false;
     EDITS = normEdits(o);
