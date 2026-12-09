@@ -230,6 +230,18 @@ nav.tabs button:hover{color:var(--fg)}
 .evhead .d{font-size:13px;margin-top:3px;white-space:pre-line}
 .evhead .d.ph{color:var(--muted)}
 .scroll{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+/* 가로로 잘린 표 — 양 끝 그늘로 더 있다는 걸 알린다 */
+.scroll{background-image:
+  linear-gradient(to right, var(--panel), rgba(255,255,255,0)),
+  linear-gradient(to left, var(--panel), rgba(255,255,255,0)),
+  linear-gradient(to right, rgba(15,23,42,.13), rgba(15,23,42,0)),
+  linear-gradient(to left, rgba(15,23,42,.13), rgba(15,23,42,0));
+  background-position:left center,right center,left center,right center;
+  background-repeat:no-repeat;
+  background-size:26px 100%,26px 100%,13px 100%,13px 100%;
+  background-attachment:local,local,scroll,scroll;
+  scroll-behavior:auto}
+.scroll.edging{cursor:ew-resize}
 table{width:100%;border-collapse:collapse;table-layout:auto;min-width:990px}
 th{text-align:left;font-size:12px;font-weight:500;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);
   white-space:nowrap;position:sticky;top:0;background:var(--panel);z-index:1}
@@ -280,7 +292,9 @@ tr.edited td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .mkhead .mknotes b{color:var(--fg);font-weight:600}
 .mkhead a{color:var(--accent)}
 
-#mkTable{min-width:1260px}
+#mkTable{min-width:1380px}
+td.mkkw,th.mkkw{min-width:150px}
+td.mknote,th.mknote{min-width:170px}
 #mkTable td{vertical-align:top;padding:6px 8px}
 #mkTable th{padding:8px}
 
@@ -497,7 +511,7 @@ footer{font-size:12px;color:var(--muted);line-height:1.8;border-top:1px solid va
 <section class="panel" id="p-make">
   <div class="mkhead" id="mkhead"></div>
   <div class="controls">
-    <label class="lbl" for="mkEv">행사</label>
+    <label class="lbl" for="mkEv">기간</label>
     <select class="sel" id="mkEv"></select>
     <label class="lbl" for="mkCh">채널</label>
     <select class="sel" id="mkCh"></select>
@@ -613,6 +627,32 @@ function buildMakes(){
 function mkIsDec(r){
   return /12월/.test(r.ev||'') || /12\//.test(r.span||'') || /11\/29/.test(r.span||'');
 }
+/* 행사가 걸쳐 있는 달 — 기간·행사명·일정에서 모두 모은다 */
+function mkMonths(r){
+  const out = [];
+  const add = function(m){
+    m = parseInt(m,10);
+    if(m >= 1 && m <= 12 && out.indexOf(m) < 0) out.push(m);
+  };
+  String(r.span||'').replace(/(\d{1,2})\s*\//g, function(_,m){ add(m); return ''; });
+  String(r.ev||'').replace(/(\d{1,2})\s*월/g, function(_,m){ add(m); return ''; });
+  if(!out.length){
+    [r.sb, r.made, r.live].forEach(function(d){
+      String(d||'').replace(/(\d{1,2})\s*\//g, function(_,m){ add(m); return ''; });
+    });
+  }
+  return out;
+}
+/* 12월 → 1월처럼 해를 넘기는 순서로 */
+function mkMonthKey(m){ return m < 5 ? m + 12 : m; }
+function mkMonthList(){
+  const seen = [];
+  MK.forEach(function(r){
+    mkMonths(r).forEach(function(m){ if(seen.indexOf(m) < 0) seen.push(m); });
+  });
+  seen.sort(function(a,b){ return mkMonthKey(a) - mkMonthKey(b); });
+  return seen.map(function(m){ return String(m)+'월'; });
+}
 function mkStCls(s){
   s = (s || '').replace(/\s/g,'');
   if(/라이브/.test(s)) return 'live';
@@ -628,14 +668,15 @@ function mkUniq(key){
   return seen;
 }
 function mkFillSelects(){
-  const fill = function(id, vals, extra){
-    const el = $(id), cur = el.dataset.ready ? el.value : extra[0].v;
+  const fill = function(id, vals, extra, first){
+    const el = $(id), def = (first && vals.indexOf(first) >= 0) ? first : extra[0].v;
+    const cur = el.dataset.ready ? el.value : def;
     const opts = extra.concat(vals.map(function(v){ return {v:v,t:v}; }));
     el.innerHTML = opts.map(function(o){ return '<option value="'+esc(o.v)+'">'+esc(o.t)+'</option>'; }).join('');
     el.value = opts.some(function(o){ return o.v===cur; }) ? cur : extra[0].v;
     if(!el.dataset.ready){ el.dataset.ready='1'; el.addEventListener('change', renderMake); }
   };
-  fill('mkEv', mkUniq('ev'), [{v:'dec',t:'12월 행사만'},{v:'all',t:'전체 기간'}]);
+  fill('mkEv', mkMonthList(), [{v:'all',t:'전체 기간'}], '12월');   /* 12월부터 보여준다 */
   fill('mkCh', mkOpts(MK_CH, '', MK.map(function(r){ return r.ch; })), [{v:'all',t:'전체'}]);
   fill('mkSt', mkOpts(MK_ST, '', MK.map(function(r){ return r.st; })).concat(['미지정']),
        [{v:'all',t:'전체'}]);
@@ -693,8 +734,10 @@ function renderMake(){
   const q = $('mkQ').value.trim().toLowerCase();
 
   let rows = MK.slice();
-  if(fe === 'dec') rows = rows.filter(mkIsDec);
-  else if(fe !== 'all') rows = rows.filter(function(r){ return r.ev === fe; });
+  if(fe !== 'all'){
+    const fm = parseInt(fe,10);
+    rows = rows.filter(function(r){ return mkMonths(r).indexOf(fm) >= 0; });
+  }
   if(fc !== 'all') rows = rows.filter(function(r){ return r.ch === fc; });
   if(fs === '미지정') rows = rows.filter(function(r){ return !(r.st||'').trim(); });
   else if(fs !== 'all') rows = rows.filter(function(r){ return r.st === fs; });
@@ -731,11 +774,11 @@ function renderMake(){
   const thead = document.querySelector('#mkTable thead');
   const tbody = document.querySelector('#mkTable tbody');
   thead.innerHTML = '<tr><th>행사 · 기간</th><th>채널 · 제작 요청</th><th class="mkdate">일정</th>'+
-    '<th class="mkasset-c">소재 (SB · 최종본)</th><th class="mkqty">수량</th><th class="mkstc">진행</th><th class="mkkw">키워드 · 비고</th><th class="mkx"></th></tr>';
+    '<th class="mkasset-c">소재 (SB · 최종본)</th><th class="mkqty">수량</th><th class="mkstc">진행</th><th class="mkkw">키워드</th><th class="mknote">비고</th><th class="mkx"></th></tr>';
 
   tbody.innerHTML = groups.map(function(g, gi){
     const tone = 'g'+(gi % 4);
-    const head = '<tr class="grp '+tone+'"><td colspan="8"><div class="grphead">'+
+    const head = '<tr class="grp '+tone+'"><td colspan="9"><div class="grphead">'+
       '<span class="gnum">'+(gi+1)+'</span>'+
       mkGin(g,'name',null,'제품명')+
       '<span class="gprice">'+mkGin(g,'price','num','할인가')+mkGin(g,'rate','num','할인율')+'</span>'+
@@ -758,7 +801,8 @@ function renderMake(){
         '<td class="mkasset-c">'+mkLink(r,'draft','draftUrl','SB')+mkLink(r,'final','finalUrl','최종본')+'</td>'+
         '<td class="mkqty">'+mkIn(r,'qty',null,'수량')+'</td>'+
         '<td class="mkstc"><span class="mkst '+mkStCls(r.st)+'"></span>'+mkSelect(r,'st',MK_ST,'진행')+'</td>'+
-        '<td class="mkkw">'+mkIn(r,'kw',null,'키워드')+'<div class="mkrow2">'+mkIn(r,'note',null,'비고')+'</div></td>'+
+        '<td class="mkkw">'+mkIn(r,'kw',null,'키워드')+'</td>'+
+        '<td class="mknote">'+mkIn(r,'note',null,'비고')+'</td>'+
         '<td class="mkx"><button class="xbtn" data-mact="'+(r.base?'hide':'del')+'" data-m="'+esc(r.id)+'" '+
           'type="button" title="'+(r.base?'이 행 숨기기':'이 행 삭제')+'">×</button></td></tr>';
     }).join('');
@@ -795,7 +839,38 @@ function mkSet(id, f, val){
 function mkGroup(key){
   return MK_GROUPS.filter(function(g){ return g.key === key; })[0];
 }
+/* 표가 가로로 잘릴 때 — 좌우 끝에 커서를 대면 저절로 밀린다 */
+function wireEdgeScroll(){
+  document.querySelectorAll('.scroll').forEach(function(box){
+    if(box.dataset.edge) return;
+    box.dataset.edge = '1';
+    let vx = 0, raf = 0;
+    const wide = function(){ return box.scrollWidth > box.clientWidth + 2; };
+    const tick = function(){
+      if(!vx || !wide()){ raf = 0; box.classList.remove('edging'); return; }
+      box.scrollLeft += vx;
+      raf = requestAnimationFrame(tick);
+    };
+    box.addEventListener('mousemove', function(ev){
+      /* 칸을 고치는 중에는 끼어들지 않는다 */
+      const busy = document.activeElement && box.contains(document.activeElement) &&
+        /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+      const r = box.getBoundingClientRect(), zone = 76, max = 16;
+      const dl = ev.clientX - r.left, dr = r.right - ev.clientX;
+      let v = 0;
+      if(!busy && wide()){
+        if(dr < zone && box.scrollLeft < box.scrollWidth - box.clientWidth - 1) v = (zone - dr) / zone * max;
+        else if(dl < zone && box.scrollLeft > 0) v = -(zone - dl) / zone * max;
+      }
+      vx = v;
+      box.classList.toggle('edging', !!v);
+      if(vx && !raf) raf = requestAnimationFrame(tick);
+    });
+    box.addEventListener('mouseleave', function(){ vx = 0; box.classList.remove('edging'); });
+  });
+}
 function mkWire(){
+  wireEdgeScroll();
   document.querySelector('#mkTable').addEventListener('input', function(ev){
     const t = ev.target.closest('textarea.ta');
     if(t) mkGrow(t);
@@ -854,10 +929,9 @@ function mkWire(){
     renderAll(); queueSave();
   });
   $('btnAddMake').onclick = function(){
-    const fe = $('mkEv').value, fc = $('mkCh').value;
+    const fc = $('mkCh').value;
     const row = {id:'mk'+Date.now()};
     MK_FIELDS.forEach(function(f){ row[f] = ''; });
-    if(fe !== 'dec' && fe !== 'all') row.ev = fe;
     if(fc !== 'all') row.ch = fc;
     EDITS.newMakes = (EDITS.newMakes||[]).concat([row]);
     mkUnfilter(row);
@@ -867,8 +941,7 @@ function mkWire(){
 /* 새 행이 필터에 걸려 사라지지 않게 */
 function mkUnfilter(row){
   const fe = $('mkEv').value;
-  if(fe === 'dec' && !mkIsDec(row)) $('mkEv').value = 'all';
-  else if(fe !== 'dec' && fe !== 'all' && row.ev !== fe) $('mkEv').value = 'all';
+  if(fe !== 'all' && mkMonths(row).indexOf(parseInt(fe,10)) < 0) $('mkEv').value = 'all';
   if($('mkCh').value !== 'all' && row.ch !== $('mkCh').value) $('mkCh').value = 'all';
   $('mkSt').value = 'all';
   $('mkQ').value = '';
