@@ -1221,7 +1221,12 @@ const COLORS = [
   {c:'--e4-fg', bg:'--e4-bg', label:'보라'}
 ];
 const KINDS = ['상시','대형','오특','기획','기타'];
-const TODAY = '2026-12-08';
+/* 오늘 — 보는 사람 기기의 날짜를 그때그때 읽는다 */
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+let TODAY = todayKey();
 const PH = '행사 내용 미입력 — 카드의 편집 또는 시트 「행사 내용」 탭에서 입력';
 
 /* ── 유틸 ── */
@@ -2274,6 +2279,15 @@ function show(v, push){
 }
 document.querySelectorAll('nav.tabs button').forEach(b=>
   b.addEventListener('click',()=>show(b.dataset.v,true)));
+/* 자정을 넘기거나 창을 오래 열어둬도 오늘 표시가 따라간다 */
+function syncToday(){
+  const k = todayKey();
+  if(k !== TODAY){ TODAY = k; renderAll(); }
+}
+setInterval(syncToday, 60000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncToday(); });
+window.addEventListener('focus', syncToday);
+
 window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
 show(location.hash.slice(1)||'month',false);
 
