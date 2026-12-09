@@ -462,6 +462,28 @@ footer{font-size:12px;color:var(--muted);line-height:1.8;border-top:1px solid va
   .frow{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ── 탭을 또렷하게 ── */
+nav.tabs{gap:4px;border-bottom:2px solid var(--line);padding-bottom:0}
+nav.tabs button{border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;
+  margin-bottom:-2px;padding:9px 16px;transition:background .12s,color .12s}
+nav.tabs button:hover{background:var(--soft)}
+nav.tabs button[aria-selected="true"]{background:var(--panel);border-color:var(--line);
+  color:var(--accent);font-weight:700;box-shadow:0 -2px 0 var(--accent) inset,0 2px 0 var(--panel)}
+nav.tabs button[aria-selected="true"]::after{content:"";display:block;height:2px}
+
+/* 일정 — 요일을 날짜에 바싹 */
+#mkTable .dcell input.dt{flex:0 0 100px;width:100px;padding:4px 2px 4px 5px}
+#mkTable .dcell input.dt::-webkit-calendar-picker-indicator{margin:0;padding:0 0 0 2px;width:13px}
+.dcell{gap:3px}
+.dcell .dow{margin-left:-1px}
+td.mkdate,th.mkdate{min-width:196px}
+
+/* 가격 · 할인율 — 행사 · 기간 칸 */
+td.mkev .apbox{margin-top:6px;padding-top:6px}
+.apbox .cellin{width:66px;flex:0 1 66px}
+td.mkasset-c,th.mkasset-c{min-width:206px}
+td.mkev,th.mkev{min-width:196px}
 </style>
 </head>
 <body>
@@ -646,6 +668,8 @@ let MK = [], MK_GROUPS = [];
   MAKE.forEach(function(b){
     const s = (b.st||'').trim();
     if(stMap[s]) b.st = stMap[s];
+    const k = (b.kind||'').trim();
+    if(k) b.kind = /베러/.test(k) && !/올리브영/.test(k) ? '올리브베러' : '올리브영';
     b.draftUrl = b.draftUrl || '';
     b.finalUrl = b.finalUrl || '';
   });
@@ -917,7 +941,6 @@ function renderMake(){
     const head = '<tr class="grp '+tone+'"><td colspan="9"><div class="grphead">'+
       '<span class="gnum">'+(gi+1)+'</span>'+
       mkGin(g,'name',null,'제품명')+
-      '<span class="gprice">'+mkGin(g,'price','num','할인가')+mkGin(g,'rate','num','할인율')+'</span>'+
       '<span class="gcount">'+g.rows.length+'건</span>'+
       '<button class="btn sm" data-mgadd="'+esc(g.key)+'" type="button">+ 이 제품에 행 추가</button>'+
       '</div></td></tr>';
@@ -928,13 +951,12 @@ function renderMake(){
       return '<tr class="'+cls+'">'+
         '<td class="mkev">'+mkIn(r,'ev',null,'행사명')+
           '<div class="mkrow2">'+mkIn(r,'span','wide','기간')+'</div>'+
-          '<div class="mkrow2">'+mkSelect(r,'kind',MK_BRAND,'매장 구분',true)+'</div></td>'+
+          '<div class="mkrow2">'+mkSelect(r,'kind',MK_BRAND,'매장 구분',true)+'</div>'+mkAPrice(r,g)+'</td>'+
         '<td class="mkch">'+mkSelect(r,'ch',MK_CH,'채널')+mkReq(r)+'</td>'+
         '<td class="mkdate"><div class="dl">'+
           mkDateIn(r,'sb','SB')+mkDateIn(r,'made','제작본')+
         '</div></td>'+
-        '<td class="mkasset-c">'+mkLink(r,'draft','draftUrl','SB')+mkLink(r,'final','finalUrl','최종본')+
-          mkAPrice(r, g)+'</td>'+
+        '<td class="mkasset-c">'+mkLink(r,'draft','draftUrl','SB')+mkLink(r,'final','finalUrl','최종본')+'</td>'+
         '<td class="mkqty">'+mkIn(r,'qty',null,'수량')+'</td>'+
         '<td class="mkstc"><span class="mkst '+mkStCls(r.st)+'"></span>'+mkSelect(r,'st',MK_ST,'진행')+'</td>'+
         '<td class="mkkw">'+mkIn(r,'kw',null,'키워드')+'</td>'+
