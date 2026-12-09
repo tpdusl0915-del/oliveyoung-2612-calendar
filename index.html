@@ -484,6 +484,36 @@ td.mkev .apbox{margin-top:6px;padding-top:6px}
 .apbox .cellin{width:66px;flex:0 1 66px}
 td.mkasset-c,th.mkasset-c{min-width:206px}
 td.mkev,th.mkev{min-width:196px}
+
+/* ── 날짜 · 가격 · 구분선 다듬기 ── */
+/* 달력 아이콘을 숨기고 칸 전체를 눌러 연다 → 요일이 날짜에 바로 붙는다 */
+#mkTable .dcell input.dt{flex:0 0 84px;width:84px;padding:4px 2px 4px 4px}
+#mkTable input.dt::-webkit-calendar-picker-indicator{display:none}
+#mkTable input.dt::-webkit-inner-spin-button{display:none}
+#mkTable .dcell .dow{margin-left:0;color:var(--fg);opacity:.75}
+td.mkdate,th.mkdate{min-width:172px}
+
+/* 가격 · 할인율 — 또렷하게 나눈다 */
+.apbox{display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:6px;
+  border-top:1px solid var(--line)}
+.apbox .ap{display:inline-flex;align-items:center;gap:1px;border-radius:6px;padding:1px 2px}
+.apbox .ap .cellin{text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums;padding:3px 2px}
+.apbox .price .cellin{width:62px;flex:0 0 62px;font-weight:700}
+.apbox .rate .cellin{width:28px;flex:0 0 28px;font-weight:700}
+.apbox .unit,.apbox .rlb{font-size:11px;font-style:normal;color:var(--muted)}
+.apbox .rate{background:var(--accent-soft)}
+.apbox .rate .cellin,.apbox .rate .unit,.apbox .rate .rlb{color:var(--accent)}
+.apbox.set .price .cellin{color:var(--fg)}
+.apbox .price .cellin::placeholder,.apbox .rate .cellin::placeholder{font-weight:500;opacity:.55}
+
+/* 묶음 띠는 끊기지 않는 선으로 */
+#mkTable tr.row td:first-child,#mkTable tr.grp td{box-shadow:none}
+#mkTable tr.row td:first-child{border-left:3px solid var(--gc)}
+#mkTable tr.grp td{border-left:3px solid var(--gc)}
+/* 고친 행은 선 대신 옅은 바탕으로 */
+#mkTable tr.row.edited td:nth-child(2){box-shadow:none}
+#mkTable tr.row.edited td{background:rgba(34,80,216,.045)}
+#mkTable tr.row.edited:hover td{background:rgba(34,80,216,.075)}
 </style>
 </head>
 <body>
@@ -844,13 +874,15 @@ function mkReq(r){
 /* 소재마다 가격·할인율이 다를 수 있다 — 비워 두면 제품값을 따른다 */
 function mkAPrice(r, g){
   const gp = (g && g.price) || '', gr = (g && g.rate) || '';
-  const has = (r.aprice||'').trim() || (r.arate||'').trim();
-  return '<div class="apbox'+(has?' set':'')+'">'+
-    '<span class="lb">가격</span>'+
-    '<input class="cellin ghost num" data-m="'+esc(r.id)+'" data-mf="aprice" value="'+esc(r.aprice)+'" '+
-      'placeholder="'+esc(gp||'최종가')+'" aria-label="이 소재의 최종가">'+
-    '<input class="cellin ghost num" data-m="'+esc(r.id)+'" data-mf="arate" value="'+esc(r.arate)+'" '+
-      'placeholder="'+esc(gr||'할인율')+'" aria-label="이 소재의 할인율">'+
+  const own = (r.aprice||'').trim() || (r.arate||'').trim();
+  return '<div class="apbox'+(own?' set':'')+'">'+
+    '<span class="ap price"><input class="cellin ghost num" data-m="'+esc(r.id)+'" data-mf="aprice" '+
+      'value="'+esc(r.aprice)+'" placeholder="'+esc(gp||'최종가')+'" aria-label="최종가">'+
+      '<em class="unit">원</em></span>'+
+    '<span class="ap rate"><em class="rlb">할인</em>'+
+      '<input class="cellin ghost num" data-m="'+esc(r.id)+'" data-mf="arate" '+
+      'value="'+esc(String(r.arate).replace(/%/g,''))+'" placeholder="'+esc(String(gr).replace(/%/g,'')||'0')+'" '+
+      'aria-label="할인율"><em class="unit">%</em></span>'+
     '</div>';
 }
 /* 소재 링크 — 평소엔 버튼만, 링크를 넣을 때만 칸이 열린다 */
@@ -1029,6 +1061,11 @@ function wireEdgeScroll(){
 }
 function mkWire(){
   wireEdgeScroll();
+  /* 날짜 칸은 어디를 눌러도 달력이 열린다 */
+  document.querySelector('#mkTable').addEventListener('click', function(ev){
+    const dt = ev.target.closest('input.dt');
+    if(dt && dt.showPicker){ try{ dt.showPicker(); }catch(e){} }
+  });
   document.querySelector('#mkTable').addEventListener('input', function(ev){
     const t = ev.target.closest('textarea.ta');
     if(t) mkGrow(t);
