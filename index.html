@@ -565,13 +565,13 @@ const MK_NOTES = ['올리브영x마케팅클라우드 드라이브', '모델 활
 const MK_FIELDS = ['name','normal','price','rate','span','ev','kind','ch','req','kw','sb','made','live','qty','st','note',
   'draft','draftUrl','final','finalUrl'];
 /* 고정 선택 목록 — 시트에 있던 다른 값은 뒤에 그대로 덧붙인다 */
-const MK_ST = ['컨펌대기중','제작중','수정중','제작본전달완료','라이브완료','완료'];
+const MK_ST = ['컨펌대기중','컨펌완료','제작중','수정중','제작본전달완료','라이브완료','완료'];
 const MK_CH = ['메타','버즈빌','네이버','파워페이지','올리브영'];
 let MK = [], MK_GROUPS = [];
 
 /* 시트에 띄어쓰기로 들어온 값을 선택 목록에 맞춘다 */
 (function normalizeMake(){
-  const stMap = {'라이브 완료':'라이브완료', '컨펌 대기중':'컨펌대기중', '제작 완료':'제작본전달완료',
+  const stMap = {'라이브 완료':'라이브완료', '컨펌 대기중':'컨펌대기중', '컨펌 완료':'컨펌완료', '제작 완료':'제작본전달완료',
                  '소재 요청중':'제작중', '수정 중':'수정중', '제작 중':'제작중'};
   MAKE.forEach(function(b){
     const s = (b.st||'').trim();
