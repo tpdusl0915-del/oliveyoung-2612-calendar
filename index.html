@@ -292,7 +292,7 @@ tr.edited td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .mkhead .mknotes b{color:var(--fg);font-weight:600}
 .mkhead a{color:var(--accent)}
 
-#mkTable{min-width:1400px}
+#mkTable{min-width:1470px}
 td.mkkw,th.mkkw{min-width:150px}
 td.mknote,th.mknote{min-width:170px}
 #mkTable td{vertical-align:top;padding:6px 8px}
@@ -337,7 +337,6 @@ td.mknote,th.mknote{min-width:170px}
 
 td.mkdate,th.mkdate{white-space:nowrap;min-width:150px}
 td.mkdate .dl{display:grid;gap:2px}
-td.mkdate .dl label{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:2px}
 td.mkdate .dl label span{font-size:11px;color:var(--muted)}
 td.mkdate .dl .cellin.ghost{font-size:12px;font-variant-numeric:tabular-nums}
 
@@ -403,17 +402,26 @@ td.mkch,th.mkch{min-width:150px}
 #mkTable td{padding:7px 9px}
 
 /* 일정 — 칸을 누르면 달력 */
-.dcell{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;align-items:center;gap:4px;margin-bottom:3px}
-.dcell .dlb{font-size:11px;color:var(--muted);white-space:nowrap}
+.dcell{display:flex;align-items:center;gap:5px;margin-bottom:4px;white-space:nowrap}
+#mkTable .dcell .cellin{flex:0 0 auto;width:auto;min-width:0}
+#mkTable .dcell input.dt{flex:0 0 122px;width:122px;padding:4px 4px}
+.dcell .dlb{flex:0 0 40px;font-size:11px;color:var(--muted);white-space:nowrap}
 .dcell .dow{font-size:11px;color:var(--muted);font-style:normal}
 #mkTable input.dt{font:inherit;font-size:12px;cursor:pointer;font-variant-numeric:tabular-nums}
 #mkTable input.dt::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.45}
 #mkTable input.dt:hover::-webkit-calendar-picker-indicator{opacity:1}
-td.mkdate,th.mkdate{min-width:208px}
+td.mkdate,th.mkdate{min-width:230px}
 
 /* 소재 — 링크만 */
 .mklink.lk.empty{color:var(--muted);background:var(--soft);opacity:.8;font-size:11px;padding:2px 7px}
 .mklink.lk.empty:hover{opacity:1;color:var(--accent);background:var(--accent-soft)}
+/* 소재별 가격 · 할인율 */
+.apbox{display:flex;align-items:center;gap:4px;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line)}
+.apbox .lb{font-size:11px;color:var(--muted);white-space:nowrap}
+.apbox .cellin{font-size:12px;text-align:right;width:72px;flex:0 1 72px}
+.apbox.set .cellin{color:var(--fg);font-weight:600}
+td.mkasset-c,th.mkasset-c{min-width:248px}
+#mkTable td.mkev select.sel-cell{font-size:12px;color:var(--muted);width:100%}
 /* ── 마케팅 플랜 ── */
 .sec{display:grid;gap:10px}
 .sec .lead{font-size:12px;color:var(--muted)}
@@ -624,10 +632,11 @@ const MAKE = [{"name":"화이트 콜라겐","normal":"","price":"","rate":"","sp
 const MK_DRIVE = 'https://drive.google.com/drive/folders/1kRIKsT2lqPZ2yglzQhoKme1Y6BbkQfDc?usp=drive_link';
 const MK_NOTES = ['올리브영x마케팅클라우드 드라이브', '모델 활용 소재 소속사 컨펌 필요', '소재 제작 소요 기간: 워킹데이 5일'];
 const MK_FIELDS = ['name','normal','price','rate','span','ev','kind','ch','req','kw','sb','made','live','qty','st','note',
-  'draft','draftUrl','final','finalUrl'];
+  'draft','draftUrl','final','finalUrl','aprice','arate'];
 /* 고정 선택 목록 — 시트에 있던 다른 값은 뒤에 그대로 덧붙인다 */
 const MK_ST = ['컨펌대기중','컨펌완료','제작중','수정중','제작본전달완료','라이브완료','완료'];
 const MK_CH = ['메타','버즈빌','네이버','파워페이지','올리브영'];
+const MK_BRAND = ['올리브영','올리브베러'];   /* 매장 구분 */
 let MK = [], MK_GROUPS = [];
 
 /* 시트에 띄어쓰기로 들어온 값을 선택 목록에 맞춘다 */
@@ -743,9 +752,10 @@ function mkIn(r, f, cls, ph){
     (ph?' placeholder="'+esc(ph)+'"':'')+' value="'+esc(r[f])+'" aria-label="'+esc(ph||f)+'">';
 }
 /* 선택 칸 — 진행 상태, 채널 */
-function mkSelect(r, f, list, ph){
+function mkSelect(r, f, list, ph, ownOnly){
   const cur = r[f] || '';
-  const vals = mkOpts(list, cur, MK.map(function(x){ return x[f]; }));
+  /* ownOnly: 목록을 짧게 — 고정 항목과 이 행의 값만 */
+  const vals = mkOpts(list, cur, ownOnly ? [] : MK.map(function(x){ return x[f]; }));
   return '<select class="cellin ghost sel-cell" data-m="'+esc(r.id)+'" data-mf="'+f+'" aria-label="'+esc(ph||f)+'">'+
     '<option value=""'+(cur?'':' selected')+'>'+esc(ph||'미지정')+'</option>'+
     vals.map(function(v){
@@ -776,7 +786,7 @@ function mkDateIn(r, f, label){
     ? '<input class="cellin ghost" data-m="'+esc(r.id)+'" data-mf="'+f+'" value="'+esc(raw)+'" aria-label="'+esc(label)+'">'
     : '<input type="date" class="cellin ghost dt" data-m="'+esc(r.id)+'" data-mf="'+f+'" data-dt="1" '+
       'value="'+iso+'" aria-label="'+esc(label)+'">';
-  const dow = iso ? '<em class="dow">'+mkDateText(iso).replace(/^[^(]*\(/,'').replace(/\)$/,'')+'</em>' : '';
+  const dow = iso ? '<em class="dow">('+mkDateText(iso).replace(/^[^(]*\(/,'').replace(/\)$/,'')+')</em>' : '';
   return '<label class="dcell"><span class="dlb">'+esc(label)+'</span>'+cell+dow+'</label>';
 }
 function reqParts(s){
@@ -806,6 +816,18 @@ function mkReq(r){
       'aria-label="그 밖의 제작 요청">'
     : '';
   return '<div class="reqbox">'+chip('thumb',p.thumb,'썸네일')+chip('ad',p.ad,'광고소재')+rest+'</div>';
+}
+/* 소재마다 가격·할인율이 다를 수 있다 — 비워 두면 제품값을 따른다 */
+function mkAPrice(r, g){
+  const gp = (g && g.price) || '', gr = (g && g.rate) || '';
+  const has = (r.aprice||'').trim() || (r.arate||'').trim();
+  return '<div class="apbox'+(has?' set':'')+'">'+
+    '<span class="lb">가격</span>'+
+    '<input class="cellin ghost num" data-m="'+esc(r.id)+'" data-mf="aprice" value="'+esc(r.aprice)+'" '+
+      'placeholder="'+esc(gp||'최종가')+'" aria-label="이 소재의 최종가">'+
+    '<input class="cellin ghost num" data-m="'+esc(r.id)+'" data-mf="arate" value="'+esc(r.arate)+'" '+
+      'placeholder="'+esc(gr||'할인율')+'" aria-label="이 소재의 할인율">'+
+    '</div>';
 }
 /* 소재 링크 — 평소엔 버튼만, 링크를 넣을 때만 칸이 열린다 */
 const MK_URLOPEN = {};
@@ -906,12 +928,13 @@ function renderMake(){
       return '<tr class="'+cls+'">'+
         '<td class="mkev">'+mkIn(r,'ev',null,'행사명')+
           '<div class="mkrow2">'+mkIn(r,'span','wide','기간')+'</div>'+
-          '<div class="mkrow2">'+mkIn(r,'kind','wide','구분')+'</div></td>'+
+          '<div class="mkrow2">'+mkSelect(r,'kind',MK_BRAND,'매장 구분',true)+'</div></td>'+
         '<td class="mkch">'+mkSelect(r,'ch',MK_CH,'채널')+mkReq(r)+'</td>'+
         '<td class="mkdate"><div class="dl">'+
           mkDateIn(r,'sb','SB')+mkDateIn(r,'made','제작본')+
         '</div></td>'+
-        '<td class="mkasset-c">'+mkLink(r,'draft','draftUrl','SB')+mkLink(r,'final','finalUrl','최종본')+'</td>'+
+        '<td class="mkasset-c">'+mkLink(r,'draft','draftUrl','SB')+mkLink(r,'final','finalUrl','최종본')+
+          mkAPrice(r, g)+'</td>'+
         '<td class="mkqty">'+mkIn(r,'qty',null,'수량')+'</td>'+
         '<td class="mkstc"><span class="mkst '+mkStCls(r.st)+'"></span>'+mkSelect(r,'st',MK_ST,'진행')+'</td>'+
         '<td class="mkkw">'+mkIn(r,'kw',null,'키워드')+'</td>'+
